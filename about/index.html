@@ -1,5 +1,5 @@
 <!doctype html>
-<html dir="rtl" lang="fa-IR">
+<html lang="fa" dir="rtl">
 <head>
 	<meta charset="UTF-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
@@ -50,7 +50,7 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
 <link rel="canonical" href="https://shhb-coder-1999.github.io/Telina-preview/about/" />
 <meta name="robots" content="noindex">
 </head>
-<body id="top" class="rtl wp-embed-responsive wp-theme-telina">
+<body id="top" class="wp-embed-responsive wp-theme-telina">
 <div class="site-splash" aria-hidden="true" hidden>
 	<div class="site-splash-mark">
 		<img src="https://shhb-coder-1999.github.io/Telina-preview/wp-content/themes/telina/assets/images/telina-logo.png" width="108" height="36" alt="">
@@ -545,7 +545,8 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
 					</div>
 	</div>
 		<p class="company-client-note"><strong>همراه +۱٬۵۰۰ کسب‌وکار و سازمان فعال در ۳۱ استان کشور</strong><span>فروشگاهی · گردشگری · سلامت · تولیدی و سازمانی</span></p></section>
-	<section id="sec-certifications" class="telina-atmosphere home-certifications" aria-labelledby="certifications-title">
+	<section id="sec-certifications" class="telina-atmosphere home-certifications" aria-labelledby="certifications-title"
+	x-data="chapterCarousel(12, 0, false, '(max-width: 639px)')" :data-mobile-deck="manual">
 	<div class="home-width">
 		<div data-scroll-reveal class="home-heading home-heading-centered">
 			<div class="home-editorial-crest">
@@ -558,8 +559,10 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
 		</div>
 			<h2 id="certifications-title">پشتوانه‌ی قانونی و امنیتی <strong>تلینا و نسیم تلکام</strong></h2>
 	<p class="home-heading-description">تمامی خطوط تلفن اینترنتی و سرویس‌های مرکز تلفن ابری تلینا با مجوز مراجع رسمی مخابراتی، امنیتی و استانداردهای بین‌المللی ارائه می‌شوند.</p></div>
-		<div id="home-certification-rail" class="home-certification-wall" data-scroll-reveal="below">
-							<article class="home-certification" x-data>
+		<div id="home-certification-rail" class="home-certification-wall mobile-deck" data-scroll-reveal="below"
+			@touchstart.passive="if (manual) startSwipe($event)" @touchend.passive="if (manual) endSwipe($event)" @touchcancel="cancelSwipe()">
+							<article class="home-certification mobile-deck-card" :data-slot="slot(0)"
+					:inert="manual && active !== 0" x-data>
 					<button class="home-certification-tile" type="button" aria-haspopup="dialog" @click="$refs.certificate.showModal()">
 						<span class="home-certification-tile-art">	<span class="home-certification-emblem" aria-hidden="true">
 			<svg class="home-editorial-icon" aria-hidden="true" focusable="false"><use href="https://shhb-coder-1999.github.io/Telina-preview/wp-content/themes/telina/assets/icons/home-editorial.svg#sparkles"></use></svg>
@@ -596,7 +599,8 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
 						</div>
 					</dialog>
 				</article>
-							<article class="home-certification" x-data>
+							<article class="home-certification mobile-deck-card" :data-slot="slot(1)"
+					:inert="manual && active !== 1" x-data>
 					<button class="home-certification-tile" type="button" aria-haspopup="dialog" @click="$refs.certificate.showModal()">
 						<span class="home-certification-tile-art">	<span class="home-certification-emblem is-teal" aria-hidden="true">
 			<svg class="home-editorial-icon" aria-hidden="true" focusable="false"><use href="https://shhb-coder-1999.github.io/Telina-preview/wp-content/themes/telina/assets/icons/home-editorial.svg#shield"></use></svg>
@@ -633,7 +637,8 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
 						</div>
 					</dialog>
 				</article>
-							<article class="home-certification" x-data>
+							<article class="home-certification mobile-deck-card" :data-slot="slot(2)"
+					:inert="manual && active !== 2" x-data>
 					<button class="home-certification-tile" type="button" aria-haspopup="dialog" @click="$refs.certificate.showModal()">
 						<span class="home-certification-tile-art">	<img class="home-certification-logo" src="https://shhb-coder-1999.github.io/Telina-preview/wp-content/themes/telina/assets/images/seals/cra.png" width="44" height="44" alt="" loading="lazy" decoding="async">
 </span>
@@ -666,7 +671,8 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
 						</div>
 					</dialog>
 				</article>
-							<article class="home-certification" x-data>
+							<article class="home-certification mobile-deck-card" :data-slot="slot(3)"
+					:inert="manual && active !== 3" x-data>
 					<button class="home-certification-tile" type="button" aria-haspopup="dialog" @click="$refs.certificate.showModal()">
 						<span class="home-certification-tile-art">	<img class="home-certification-logo" src="https://shhb-coder-1999.github.io/Telina-preview/wp-content/themes/telina/assets/images/seals/enamad.png" width="44" height="44" alt="" loading="lazy" decoding="async">
 </span>
@@ -699,7 +705,8 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
 						</div>
 					</dialog>
 				</article>
-							<article class="home-certification" x-data>
+							<article class="home-certification mobile-deck-card" :data-slot="slot(4)"
+					:inert="manual && active !== 4" x-data>
 					<button class="home-certification-tile" type="button" aria-haspopup="dialog" @click="$refs.certificate.showModal()">
 						<span class="home-certification-tile-art">	<img class="home-certification-logo" src="https://shhb-coder-1999.github.io/Telina-preview/wp-content/themes/telina/assets/images/seals/samandehi.png" width="44" height="44" alt="" loading="lazy" decoding="async">
 </span>
@@ -732,7 +739,8 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
 						</div>
 					</dialog>
 				</article>
-							<article class="home-certification" x-data>
+							<article class="home-certification mobile-deck-card" :data-slot="slot(5)"
+					:inert="manual && active !== 5" x-data>
 					<button class="home-certification-tile" type="button" aria-haspopup="dialog" @click="$refs.certificate.showModal()">
 						<span class="home-certification-tile-art">	<img class="home-certification-logo" src="https://shhb-coder-1999.github.io/Telina-preview/wp-content/themes/telina/assets/images/seals/nsr.png" width="44" height="44" alt="" loading="lazy" decoding="async">
 </span>
@@ -765,7 +773,8 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
 						</div>
 					</dialog>
 				</article>
-							<article class="home-certification" x-data>
+							<article class="home-certification mobile-deck-card" :data-slot="slot(6)"
+					:inert="manual && active !== 6" x-data>
 					<button class="home-certification-tile" type="button" aria-haspopup="dialog" @click="$refs.certificate.showModal()">
 						<span class="home-certification-tile-art">	<span class="home-certification-emblem home-certification-iso" aria-hidden="true">
 		<span>ISO</span><strong>9001</strong>
@@ -802,7 +811,8 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
 						</div>
 					</dialog>
 				</article>
-							<article class="home-certification" x-data>
+							<article class="home-certification mobile-deck-card" :data-slot="slot(7)"
+					:inert="manual && active !== 7" x-data>
 					<button class="home-certification-tile" type="button" aria-haspopup="dialog" @click="$refs.certificate.showModal()">
 						<span class="home-certification-tile-art">	<span class="home-certification-emblem home-certification-iso is-teal" aria-hidden="true">
 		<span>ISO</span><strong>27001</strong>
@@ -839,7 +849,8 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
 						</div>
 					</dialog>
 				</article>
-							<article class="home-certification" x-data>
+							<article class="home-certification mobile-deck-card" :data-slot="slot(8)"
+					:inert="manual && active !== 8" x-data>
 					<button class="home-certification-tile" type="button" aria-haspopup="dialog" @click="$refs.certificate.showModal()">
 						<span class="home-certification-tile-art">	<span class="home-certification-emblem" aria-hidden="true">
 			<svg class="home-editorial-icon" aria-hidden="true" focusable="false"><use href="https://shhb-coder-1999.github.io/Telina-preview/wp-content/themes/telina/assets/icons/home-editorial.svg#cpu"></use></svg>
@@ -876,7 +887,8 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
 						</div>
 					</dialog>
 				</article>
-							<article class="home-certification" x-data>
+							<article class="home-certification mobile-deck-card" :data-slot="slot(9)"
+					:inert="manual && active !== 9" x-data>
 					<button class="home-certification-tile" type="button" aria-haspopup="dialog" @click="$refs.certificate.showModal()">
 						<span class="home-certification-tile-art">	<span class="home-certification-emblem is-teal" aria-hidden="true">
 			<svg class="home-editorial-icon" aria-hidden="true" focusable="false"><use href="https://shhb-coder-1999.github.io/Telina-preview/wp-content/themes/telina/assets/icons/home-editorial.svg#lock"></use></svg>
@@ -913,7 +925,8 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
 						</div>
 					</dialog>
 				</article>
-							<article class="home-certification" x-data>
+							<article class="home-certification mobile-deck-card" :data-slot="slot(10)"
+					:inert="manual && active !== 10" x-data>
 					<button class="home-certification-tile" type="button" aria-haspopup="dialog" @click="$refs.certificate.showModal()">
 						<span class="home-certification-tile-art">	<span class="home-certification-emblem" aria-hidden="true">
 			<svg class="home-editorial-icon" aria-hidden="true" focusable="false"><use href="https://shhb-coder-1999.github.io/Telina-preview/wp-content/themes/telina/assets/icons/home-editorial.svg#factory"></use></svg>
@@ -950,7 +963,8 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
 						</div>
 					</dialog>
 				</article>
-							<article class="home-certification" x-data>
+							<article class="home-certification mobile-deck-card" :data-slot="slot(11)"
+					:inert="manual && active !== 11" x-data>
 					<button class="home-certification-tile" type="button" aria-haspopup="dialog" @click="$refs.certificate.showModal()">
 						<span class="home-certification-tile-art">	<span class="home-certification-emblem is-teal" aria-hidden="true">
 			<svg class="home-editorial-icon" aria-hidden="true" focusable="false"><use href="https://shhb-coder-1999.github.io/Telina-preview/wp-content/themes/telina/assets/icons/home-editorial.svg#radio"></use></svg>
@@ -988,6 +1002,41 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
 					</dialog>
 				</article>
 					</div>
+		<div class="home-deck-controls home-blog-pagination" x-cloak x-show="manual">
+	<button class="home-editorial-button" type="button" @click="step(-1)" aria-label="کارت قبلی" aria-controls="home-certification-rail">	<svg class="home-editorial-icon" aria-hidden="true" focusable="false"><use href="https://shhb-coder-1999.github.io/Telina-preview/wp-content/themes/telina/assets/icons/home-editorial.svg#arrow-right"></use></svg>
+	قبلی</button>
+	<div class="home-blog-position">
+		<div class="home-editorial-dots">
+							<button type="button" aria-label="شرکت دانش‌بنیان" aria-controls="home-certification-rail"
+					:aria-current="active === 0 ? 'step' : null" @click="select(0)"></button>
+							<button type="button" aria-label="گواهی و پروانه افتا" aria-controls="home-certification-rail"
+					:aria-current="active === 1 ? 'step' : null" @click="select(1)"></button>
+							<button type="button" aria-label="تنظیم مقررات (رگولاتوری)" aria-controls="home-certification-rail"
+					:aria-current="active === 2 ? 'step' : null" @click="select(2)"></button>
+							<button type="button" aria-label="نماد اعتماد الکترونیک" aria-controls="home-certification-rail"
+					:aria-current="active === 3 ? 'step' : null" @click="select(3)"></button>
+							<button type="button" aria-label="نشان ملی ثبت (ساماندهی)" aria-controls="home-certification-rail"
+					:aria-current="active === 4 ? 'step' : null" @click="select(4)"></button>
+							<button type="button" aria-label="نظام صنفی رایانه‌ای" aria-controls="home-certification-rail"
+					:aria-current="active === 5 ? 'step' : null" @click="select(5)"></button>
+							<button type="button" aria-label="گواهینامه ISO 9001" aria-controls="home-certification-rail"
+					:aria-current="active === 6 ? 'step' : null" @click="select(6)"></button>
+							<button type="button" aria-label="گواهینامه ISO 27001" aria-controls="home-certification-rail"
+					:aria-current="active === 7 ? 'step' : null" @click="select(7)"></button>
+							<button type="button" aria-label="شورای عالی انفورماتیک" aria-controls="home-certification-rail"
+					:aria-current="active === 8 ? 'step' : null" @click="select(8)"></button>
+							<button type="button" aria-label="امنیت محصول (مساف)" aria-controls="home-certification-rail"
+					:aria-current="active === 9 ? 'step' : null" @click="select(9)"></button>
+							<button type="button" aria-label="پروانه بهره‌برداری صمت" aria-controls="home-certification-rail"
+					:aria-current="active === 10 ? 'step' : null" @click="select(10)"></button>
+							<button type="button" aria-label="اتصال رسمی اپراتورهای FCP" aria-controls="home-certification-rail"
+					:aria-current="active === 11 ? 'step' : null" @click="select(11)"></button>
+					</div>
+		<bdi aria-live="polite" x-text="(active + 1).toLocaleString('fa-IR') + ' / ' + count.toLocaleString('fa-IR')"></bdi>
+	</div>
+	<button class="home-editorial-button" type="button" @click="step(1)" aria-label="کارت بعدی" aria-controls="home-certification-rail">بعدی	<svg class="home-editorial-icon" aria-hidden="true" focusable="false"><use href="https://shhb-coder-1999.github.io/Telina-preview/wp-content/themes/telina/assets/icons/home-editorial.svg#arrow-left"></use></svg>
+	</button>
+</div>
 		<div class="home-certification-verification">
 			<p>	<svg class="home-editorial-icon" aria-hidden="true" focusable="false"><use href="https://shhb-coder-1999.github.io/Telina-preview/wp-content/themes/telina/assets/icons/home-editorial.svg#check"></use></svg>
 	برای مشاهده‌ی جزئیات و استعلام، روی هر مجوز کلیک کنید.</p>
@@ -1137,7 +1186,7 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
 <script type="speculationrules">
 {"prefetch":[{"source":"document","where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":["/wp-*.php","/wp-admin/*","/wp-content/uploads/*","/wp-content/*","/wp-content/plugins/*","/wp-content/themes/telina/*","/*\\?(.+)"]}},{"not":{"selector_matches":"a[rel~=\"nofollow\"]"}},{"not":{"selector_matches":".no-prefetch, .no-prefetch a"}}]},"eagerness":"conservative"}]}
 </script>
-<script id="telina-site-js-module" src="https://shhb-coder-1999.github.io/Telina-preview/wp-content/themes/telina/dist/assets/site-Bz8uzxJF.js" type="module"></script>
+<script id="telina-site-js-module" src="https://shhb-coder-1999.github.io/Telina-preview/wp-content/themes/telina/dist/assets/site-aYvy9gjB.js" type="module"></script>
 <script id="telina-editorial-js-module" src="https://shhb-coder-1999.github.io/Telina-preview/wp-content/themes/telina/dist/assets/editorial-BM4DPCJW.js" type="module"></script>
 <script id="wp-emoji-settings" type="application/json">
 {"baseUrl":"https://s.w.org/images/core/emoji/17.0.2/72x72/","ext":".png","svgUrl":"https://s.w.org/images/core/emoji/17.0.2/svg/","svgExt":".svg","source":{"concatemoji":"https://shhb-coder-1999.github.io/Telina-preview/wp-includes/js/wp-emoji-release.min.js?ver=7.2"}}

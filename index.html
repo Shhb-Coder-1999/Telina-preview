@@ -1,5 +1,5 @@
 <!doctype html>
-<html dir="rtl" lang="fa-IR">
+<html lang="fa" dir="rtl">
 <head>
 	<meta charset="UTF-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
@@ -44,12 +44,12 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
 </style>
 
 <link rel='stylesheet' id='telina-ee128505d12a24b78b8a524bca34c3b0-css' href='https://shhb-coder-1999.github.io/Telina-preview/wp-content/themes/telina/dist/assets/site-CAtPR2i_.css' media='all' />
-<link rel='stylesheet' id='telina-d51d6d7624040c7753b39e2a8c54f082-css' href='https://shhb-coder-1999.github.io/Telina-preview/wp-content/themes/telina/dist/assets/home-BAUkgHyy.css' media='all' />
+<link rel='stylesheet' id='telina-61571d4032cdb0093581b955238d645f-css' href='https://shhb-coder-1999.github.io/Telina-preview/wp-content/themes/telina/dist/assets/home-DW6OOM-C.css' media='all' />
 
 <meta name="generator" content="WordPress 7.2" />
 <meta name="robots" content="noindex">
 </head>
-<body id="top" class="rtl home blog wp-embed-responsive wp-theme-telina">
+<body id="top" class="home blog wp-embed-responsive wp-theme-telina">
 <div class="site-splash" aria-hidden="true" hidden>
 	<div class="site-splash-mark">
 		<img src="https://shhb-coder-1999.github.io/Telina-preview/wp-content/themes/telina/assets/images/telina-logo.png" width="108" height="36" alt="">
@@ -356,7 +356,7 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
 		</div>
 	</div>
 </header>
-<main id="content" data-section-scroll x-data="{ notice: '', noticeTimer: null, notify(message) { clearTimeout(this.noticeTimer); this.notice = message; this.noticeTimer = setTimeout(() => { this.notice = '' }, 2200) } }" @telina-notice="notify($event.detail)">
+<main id="content" data-section-scroll="continuous" x-data="{ notice: '', noticeTimer: null, notify(message) { clearTimeout(this.noticeTimer); this.notice = message; this.noticeTimer = setTimeout(() => { this.notice = '' }, 2200) } }" @telina-notice="notify($event.detail)">
 	<section class="hero-scene telina-atmosphere" data-hero aria-labelledby="telina-hero-title">
 	<div class="hero-scroll-frame">
 	<div class="hero-inner">
@@ -379,10 +379,21 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
 				<a class="telina-button telina-button-secondary" href="#sec-form" @click.prevent="$dispatch('telina-notice', 'درخواست مشاوره راه‌اندازی')"><svg class="hero-phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 18 18 0 0 1-8-2.8 18 18 0 0 1-5.5-5.4 18 18 0 0 1-2.8-8A2 2 0 0 1 5.5 3h3a2 2 0 0 1 2 1.7l.5 2.8a2 2 0 0 1-.5 2.1l-1.3 1.3a14 14 0 0 0 4 4l1.3-1.3a2 2 0 0 1 2.1-.5l2.8.5a2 2 0 0 1 2.6 3.3ZM15 3a8 8 0 0 1 6 6m-6-2a4 4 0 0 1 2 2"/></svg> مشاوره راه‌اندازی</a>
 			</div>
 		</div>
-		<figure class="hero-diagram hero-enter-scene">
+		<figure class="hero-diagram hero-enter-scene" x-data="{ routeOpen: false }" :data-route-open="String(routeOpen)">
 			<figcaption><h2>یک تماس، چند مسیر برای پاسخ‌گویی</h2><span class="hero-scroll-caption"><span class="hero-scroll-hint">	<svg class="home-editorial-icon" aria-hidden="true" focusable="false"><use href="https://shhb-coder-1999.github.io/Telina-preview/wp-content/themes/telina/assets/icons/home-editorial.svg#flow-down"></use></svg>
 	 برای دنبال‌کردن تماس اسکرول کنید</span><span class="hero-scroll-sample">مسیر جامع پاسخ‌گویی تماس‌ها</span></span></figcaption>
-			<div class="hero-stage">
+			<ol class="hero-route-overview" aria-label="خلاصه مسیر تماس">
+				<li>	<svg class="home-editorial-icon" aria-hidden="true" focusable="false"><use href="https://shhb-coder-1999.github.io/Telina-preview/wp-content/themes/telina/assets/icons/home-editorial.svg#flow-phone"></use></svg>
+	<span>دریافت تماس</span></li>
+				<li>	<svg class="home-editorial-icon" aria-hidden="true" focusable="false"><use href="https://shhb-coder-1999.github.io/Telina-preview/wp-content/themes/telina/assets/icons/home-editorial.svg#flow-users"></use></svg>
+	<span>اتصال به تیم</span></li>
+				<li>	<svg class="home-editorial-icon" aria-hidden="true" focusable="false"><use href="https://shhb-coder-1999.github.io/Telina-preview/wp-content/themes/telina/assets/icons/home-editorial.svg#flow-clipboard"></use></svg>
+	<span>ثبت در CRM</span></li>
+			</ol>
+			<button class="hero-route-toggle" type="button" aria-controls="home-call-route" :aria-expanded="String(routeOpen)" @click="routeOpen = !routeOpen">
+				<span x-text="routeOpen ? 'بستن جزئیات مسیر' : 'دیدن جزئیات مسیر'"></span>	<svg class="home-editorial-icon" aria-hidden="true" focusable="false"><use href="https://shhb-coder-1999.github.io/Telina-preview/wp-content/themes/telina/assets/icons/home-editorial.svg#flow-down"></use></svg>
+				</button>
+			<div class="hero-stage" id="home-call-route">
 				<svg class="hero-connections" viewBox="0 0 1320 420" aria-hidden="true">
 					<defs><linearGradient id="telina-signal" gradientUnits="userSpaceOnUse" x1="1236" x2="92" y1="160" y2="138"><stop stop-color="#55418c"/><stop offset=".55" stop-color="#55418c"/><stop offset="1" stop-color="#0d9488"/></linearGradient></defs>
 																	<path class="hero-connection hero-connection-primary" style="--flow-color:#55418c" d="M 1160 160 H 1110" />
@@ -568,7 +579,7 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
 		</section>
 </div>
 </section>
-	<section id="sec-products" class="home-width home-products" x-data="chapterCarousel(3, 5500)" data-chapter-carousel :data-enhanced="String(enhanced)" :data-meter-paused="String(paused)" :style="'--chapter-duration:' + duration + 'ms'"
+	<section id="sec-products" class="home-width home-products" x-data="chapterCarousel(3, 5500, false, '(max-width: 639px)')" data-chapter-carousel :data-enhanced="String(enhanced)" :data-meter-paused="String(paused)" :style="'--chapter-duration:' + duration + 'ms'"
 	@mouseenter="hovered = true" @mouseleave="hovered = false" @focusin="focused = $event.target !== $el" @focusout="if (!$el.contains($event.relatedTarget)) focused = false" @visibilitychange.document="hidden = document.hidden">
 	<div data-section-focus data-aos="telina-fade">
 	<div class="home-heading home-heading-centered">
@@ -614,8 +625,8 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
 </template>
 			</button>
 			</div>
-<div class="chapter-card-stack">
-					<article id="home-product-voip-line" class="home-showcase-card" :data-active="String(active === 0)" :aria-hidden="String(active !== 0)" :inert="active !== 0">
+<div class="chapter-card-stack home-product-deck" @touchstart.passive="startSwipe($event)" @touchend.passive="endSwipe($event)" @touchcancel="cancelSwipe()">
+					<article id="home-product-voip-line" class="home-showcase-card" :data-active="String(active === 0)" :data-slot="slot(0)" :aria-hidden="String(active !== 0)" :inert="active !== 0">
 			<img src="https://shhb-coder-1999.github.io/Telina-preview/wp-content/themes/telina/assets/images/products/line-product.jpg" width="900" height="672" alt="تلفن تحت شبکه با پیش‌شماره ۰۲۱، موبایل و لپ‌تاپ متصل به خط تلفن اینترنتی تلینا" loading="lazy" decoding="async">
 			<div class="home-showcase-copy">
 				<h3>خط تلفن اینترنتی</h3>
@@ -624,7 +635,7 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
 	</a>
 							</div>
 		</article>
-					<article id="home-product-cloud-pbx" class="home-showcase-card" :data-active="String(active === 1)" :aria-hidden="String(active !== 1)" :inert="active !== 1">
+					<article id="home-product-cloud-pbx" class="home-showcase-card" :data-active="String(active === 1)" :data-slot="slot(1)" :aria-hidden="String(active !== 1)" :inert="active !== 1">
 			<img src="https://shhb-coder-1999.github.io/Telina-preview/wp-content/themes/telina/assets/images/products/cloud-pbx-product.jpg" width="900" height="672" alt="تیم پاسخ‌گویی و هدایت تماس از طریق کلیدهای تلفن گویا در مرکز تلفن ابری تلینا" loading="lazy" decoding="async">
 			<div class="home-showcase-copy">
 				<h3>مرکز تلفن ابری</h3>
@@ -633,7 +644,7 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
 	</a>
 							</div>
 		</article>
-					<article id="home-product-cloud-crm" class="home-showcase-card" :data-active="String(active === 2)" :aria-hidden="String(active !== 2)" :inert="active !== 2">
+					<article id="home-product-cloud-crm" class="home-showcase-card" :data-active="String(active === 2)" :data-slot="slot(2)" :aria-hidden="String(active !== 2)" :inert="active !== 2">
 			<img src="https://shhb-coder-1999.github.io/Telina-preview/wp-content/themes/telina/assets/images/products/crm-product.jpg" width="900" height="672" alt="نمایش پرونده یکپارچه مشتری روی نمایشگر هم‌زمان با تماس ورودی در CRM ابری تلینا" loading="lazy" decoding="async">
 			<div class="home-showcase-copy">
 				<h3>CRM ابری یکپارچه</h3>
@@ -643,7 +654,21 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
 							</div>
 		</article>
 		</div>
-	<ul class="home-tools" aria-label="خدمات تلینا">
+	<div class="home-services">
+	<div class="home-services-heading">
+		<div class="home-heading">
+			<div class="home-editorial-crest">
+			<span class="home-editorial-crest-wing home-editorial-crest-start" aria-hidden="true"></span>
+			<span class="home-editorial-crest-core">
+				<span class="home-editorial-crest-ring"><span>	<svg class="home-editorial-icon" aria-hidden="true" focusable="false"><use href="https://shhb-coder-1999.github.io/Telina-preview/wp-content/themes/telina/assets/icons/home-editorial.svg#flow-phone"></use></svg>
+	</span></span>
+				امکانات تلفنی			</span>
+			<span class="home-editorial-crest-wing home-editorial-crest-end" aria-hidden="true"></span>
+		</div>
+			<h3>خدمات تکمیلی <strong>تلینا</strong></h3>
+	</div>
+	</div>
+	<ul class="home-tools" aria-label="خدمات تکمیلی تلینا">
 					<li>
 				<button type="button" @click="$dispatch('telina-notice', &quot;\u0645\u0634\u0627\u0647\u062f\u0647 \u062c\u0632\u0626\u06cc\u0627\u062a \u062a\u0645\u0627\u0633 \u0627\u0645\u0646&quot;)">
 					<span class="home-tool-icon" aria-hidden="true">	<svg class="home-editorial-icon" aria-hidden="true" focusable="false"><use href="https://shhb-coder-1999.github.io/Telina-preview/wp-content/themes/telina/assets/icons/home-editorial.svg#secure-call"></use></svg>
@@ -718,8 +743,10 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
 			</li>
 			</ul>
 	</div>
+	</div>
 </section>
-	<section id="sec-why" class="home-width home-why" aria-labelledby="home-why-title">
+	<section id="sec-why" class="home-width home-why" aria-labelledby="home-why-title"
+	x-data="chapterCarousel(4, 0, false, '(max-width: 639px)')" :data-mobile-deck="manual">
 	<div data-scroll-reveal class="home-heading home-heading-centered">
 			<div class="home-editorial-crest">
 			<span class="home-editorial-crest-wing home-editorial-crest-start" aria-hidden="true"></span>
@@ -731,8 +758,11 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
 		</div>
 			<h2 id="home-why-title">خط تلفن و تماس‌های تیم <strong>در یک پنل</strong></h2>
 	<p class="home-heading-description">اپراتور خط را انتخاب کنید، تماس‌ها را در فضای ابری مدیریت کنید و ابزارهای کاری‌تان را به آن متصل کنید.</p></div>
-		<div id="home-why-rail" class="home-why-grid why-tower-grid">
-				<article class="home-why-card why-bento-card why-tower-pillar" data-scroll-reveal="right" data-aos-delay="0" data-aos-once="false">
+		<div id="home-why-rail" class="home-why-grid why-tower-grid mobile-deck"
+		@touchstart.passive="if (manual) startSwipe($event)" @touchend.passive="if (manual) endSwipe($event)" @touchcancel="cancelSwipe()">
+				<article class="home-why-card why-bento-card mobile-deck-card why-tower-pillar"
+			:data-slot="slot(0)" :aria-hidden="manual && active !== 0 ? 'true' : null"
+			data-scroll-reveal="right" data-aos-delay="0" data-aos-once="false">
 			
 		<div class="why-bento-art why-hyb-stage why-hyb-stage--pillar" aria-hidden="true">
 			<div class="why-hyb-cloud-node">	<svg class="home-editorial-icon" aria-hidden="true" focusable="false"><use href="https://shhb-coder-1999.github.io/Telina-preview/wp-content/themes/telina/assets/icons/home-editorial.svg#flow-cloud"></use></svg>
@@ -748,7 +778,9 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
 					<div class="why-bento-copy"><h3>بدون سانترال فیزیکی</h3><p>تماس‌های دفتر، شعب و تیم دورکار را از یک پنل ابری مدیریت کنید.</p></div>
 		</article>
 			<div class="why-tower-stack">
-					<article class="home-why-card why-bento-card why-bento-card--wide" data-scroll-reveal="left" data-aos-delay="100" data-aos-once="false">
+					<article class="home-why-card why-bento-card mobile-deck-card why-bento-card--wide"
+			:data-slot="slot(1)" :aria-hidden="manual && active !== 1 ? 'true' : null"
+			data-scroll-reveal="left" data-aos-delay="100" data-aos-once="false">
 			
 		<div class="why-bento-art why-hyb-stage why-hyb-stage--wide" aria-hidden="true">
 			<div class="why-hyb-operators-flow">
@@ -769,7 +801,9 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
 					<div class="why-bento-copy"><h3>انتخاب آزاد اپراتور</h3><p>پیش‌شماره‌ها و شرایط خط را مقایسه کنید و اپراتور مناسب‌تان را انتخاب کنید.</p></div>
 		</article>
 				<div class="why-tower-pair">
-						<article class="home-why-card why-bento-card why-tower-cell" data-scroll-reveal="below" data-aos-delay="200" data-aos-once="false">
+						<article class="home-why-card why-bento-card mobile-deck-card why-tower-cell"
+			:data-slot="slot(2)" :aria-hidden="manual && active !== 2 ? 'true' : null"
+			data-scroll-reveal="below" data-aos-delay="200" data-aos-once="false">
 			
 		<div class="why-bento-art why-hyb-stage why-hyb-stage--compact" aria-hidden="true">
 			<div class="why-hyb-growth-bars">
@@ -785,7 +819,9 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
 		</div>
 					<div class="why-bento-copy"><h3>هم‌قدم با رشد تیم</h3><p>با بزرگ‌تر شدن تیم، داخلی، صف انتظار و دسترسی همکاران را اضافه کنید.</p></div>
 		</article>
-							<article class="home-why-card why-bento-card why-tower-cell" data-scroll-reveal="below" data-aos-delay="300" data-aos-once="false">
+							<article class="home-why-card why-bento-card mobile-deck-card why-tower-cell"
+			:data-slot="slot(3)" :aria-hidden="manual && active !== 3 ? 'true' : null"
+			data-scroll-reveal="below" data-aos-delay="300" data-aos-once="false">
 			
 		<div class="why-bento-art why-hyb-stage why-hyb-stage--compact" aria-hidden="true">
 			<div class="why-hyb-crm-bridge">
@@ -805,6 +841,25 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
 				</div>
 		</div>
 	</div>
+	<div class="home-deck-controls home-blog-pagination" x-cloak x-show="manual">
+	<button class="home-editorial-button" type="button" @click="step(-1)" aria-label="کارت قبلی" aria-controls="home-why-rail">	<svg class="home-editorial-icon" aria-hidden="true" focusable="false"><use href="https://shhb-coder-1999.github.io/Telina-preview/wp-content/themes/telina/assets/icons/home-editorial.svg#arrow-right"></use></svg>
+	قبلی</button>
+	<div class="home-blog-position">
+		<div class="home-editorial-dots">
+							<button type="button" aria-label="بدون سانترال فیزیکی" aria-controls="home-why-rail"
+					:aria-current="active === 0 ? 'step' : null" @click="select(0)"></button>
+							<button type="button" aria-label="انتخاب آزاد اپراتور" aria-controls="home-why-rail"
+					:aria-current="active === 1 ? 'step' : null" @click="select(1)"></button>
+							<button type="button" aria-label="هم‌قدم با رشد تیم" aria-controls="home-why-rail"
+					:aria-current="active === 2 ? 'step' : null" @click="select(2)"></button>
+							<button type="button" aria-label="اتصال به ابزارهای کاری" aria-controls="home-why-rail"
+					:aria-current="active === 3 ? 'step' : null" @click="select(3)"></button>
+					</div>
+		<bdi aria-live="polite" x-text="(active + 1).toLocaleString('fa-IR') + ' / ' + count.toLocaleString('fa-IR')"></bdi>
+	</div>
+	<button class="home-editorial-button" type="button" @click="step(1)" aria-label="کارت بعدی" aria-controls="home-why-rail">بعدی	<svg class="home-editorial-icon" aria-hidden="true" focusable="false"><use href="https://shhb-coder-1999.github.io/Telina-preview/wp-content/themes/telina/assets/icons/home-editorial.svg#arrow-left"></use></svg>
+	</button>
+</div>
 </section>
 	<section id="sec-about" class="home-about" aria-labelledby="about-telina-title" x-data="aboutTour(3)">
 	<div class="home-about-grid">
@@ -937,7 +992,8 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
 	</div>
 </dialog>
 </section>
-<section id="sec-usecases" class="home-width home-usecases" x-data="{ active: 0 }">
+<section id="sec-usecases" class="home-width home-usecases"
+	x-data="chapterCarousel(4, 0, false, '(max-width: 639px)')" :data-mobile-deck="manual">
 	<div data-scroll-reveal class="home-heading home-heading-centered">
 			<div class="home-editorial-crest">
 			<span class="home-editorial-crest-wing home-editorial-crest-start" aria-hidden="true"></span>
@@ -948,10 +1004,12 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
 			<span class="home-editorial-crest-wing home-editorial-crest-end" aria-hidden="true"></span>
 		</div>
 			<h2>تلینا متناسب با ساختار سازمان شما <strong>چگونه کار می‌کند؟</strong></h2>
-	<p class="home-heading-description">روی هر مدل کسب‌وکار کلیک یا مکث کنید تا سناریوی واقعی تماس را ببینید.</p></div>
-	<div class="home-usecase-rail" data-scroll-reveal-group>
-					<article class="home-usecase" :data-active="String(active === 0)"
-				@pointerenter="if ($event.pointerType === 'mouse') active = 0">
+	<p class="home-heading-description">نوع کسب‌وکار را انتخاب کنید تا نمونه‌ای از مسیر تماس را ببینید.</p></div>
+	<div id="home-usecase-deck" class="home-usecase-rail mobile-deck" data-scroll-reveal-group
+		@touchstart.passive="if (manual) startSwipe($event)" @touchend.passive="if (manual) endSwipe($event)" @touchcancel="cancelSwipe()">
+					<article class="home-usecase mobile-deck-card" :data-active="String(active === 0)"
+				:data-slot="slot(0)" :inert="manual && active !== 0"
+				@pointerenter="if (!manual && $event.pointerType === 'mouse') active = 0">
 				<button type="button" :aria-expanded="active === 0" aria-controls="home-usecase-copy-0"
 					@click="active = 0" @focus="active = 0">
 					<img src="https://shhb-coder-1999.github.io/Telina-preview/wp-content/themes/telina/assets/images/usecases/startup-mobile-office.jpg" style="object-position:54% 18%" alt="" loading="lazy" decoding="async">
@@ -967,8 +1025,9 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
 					</div>
 				</div>
 			</article>
-					<article class="home-usecase" :data-active="String(active === 1)"
-				@pointerenter="if ($event.pointerType === 'mouse') active = 1">
+					<article class="home-usecase mobile-deck-card" :data-active="String(active === 1)"
+				:data-slot="slot(1)" :inert="manual && active !== 1"
+				@pointerenter="if (!manual && $event.pointerType === 'mouse') active = 1">
 				<button type="button" :aria-expanded="active === 1" aria-controls="home-usecase-copy-1"
 					@click="active = 1" @focus="active = 1">
 					<img src="https://shhb-coder-1999.github.io/Telina-preview/wp-content/themes/telina/assets/images/usecases/ecommerce-fulfillment-crm.jpg" style="object-position:54% 18%" alt="" loading="lazy" decoding="async">
@@ -984,8 +1043,9 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
 					</div>
 				</div>
 			</article>
-					<article class="home-usecase" :data-active="String(active === 2)"
-				@pointerenter="if ($event.pointerType === 'mouse') active = 2">
+					<article class="home-usecase mobile-deck-card" :data-active="String(active === 2)"
+				:data-slot="slot(2)" :inert="manual && active !== 2"
+				@pointerenter="if (!manual && $event.pointerType === 'mouse') active = 2">
 				<button type="button" :aria-expanded="active === 2" aria-controls="home-usecase-copy-2"
 					@click="active = 2" @focus="active = 2">
 					<img src="https://shhb-coder-1999.github.io/Telina-preview/wp-content/themes/telina/assets/images/usecases/multibranch-hybrid-team.jpg" style="object-position:58% 36%" alt="" loading="lazy" decoding="async">
@@ -1001,8 +1061,9 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
 					</div>
 				</div>
 			</article>
-					<article class="home-usecase" :data-active="String(active === 3)"
-				@pointerenter="if ($event.pointerType === 'mouse') active = 3">
+					<article class="home-usecase mobile-deck-card" :data-active="String(active === 3)"
+				:data-slot="slot(3)" :inert="manual && active !== 3"
+				@pointerenter="if (!manual && $event.pointerType === 'mouse') active = 3">
 				<button type="button" :aria-expanded="active === 3" aria-controls="home-usecase-copy-3"
 					@click="active = 3" @focus="active = 3">
 					<img src="https://shhb-coder-1999.github.io/Telina-preview/wp-content/themes/telina/assets/images/usecases/support-center-supervisor.jpg" style="object-position:60% 34%" alt="" loading="lazy" decoding="async">
@@ -1019,6 +1080,25 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
 				</div>
 			</article>
 			</div>
+	<div class="home-deck-controls home-blog-pagination" x-cloak x-show="manual">
+	<button class="home-editorial-button" type="button" @click="step(-1)" aria-label="کارت قبلی" aria-controls="home-usecase-deck">	<svg class="home-editorial-icon" aria-hidden="true" focusable="false"><use href="https://shhb-coder-1999.github.io/Telina-preview/wp-content/themes/telina/assets/icons/home-editorial.svg#arrow-right"></use></svg>
+	قبلی</button>
+	<div class="home-blog-position">
+		<div class="home-editorial-dots">
+							<button type="button" aria-label="استارتاپ و دفتر کوچک" aria-controls="home-usecase-deck"
+					:aria-current="active === 0 ? 'step' : null" @click="select(0)"></button>
+							<button type="button" aria-label="فروشگاه اینترنتی" aria-controls="home-usecase-deck"
+					:aria-current="active === 1 ? 'step' : null" @click="select(1)"></button>
+							<button type="button" aria-label="چندشعبه‌ای و دورکار" aria-controls="home-usecase-deck"
+					:aria-current="active === 2 ? 'step' : null" @click="select(2)"></button>
+							<button type="button" aria-label="مرکز تماس و پشتیبانی" aria-controls="home-usecase-deck"
+					:aria-current="active === 3 ? 'step' : null" @click="select(3)"></button>
+					</div>
+		<bdi aria-live="polite" x-text="(active + 1).toLocaleString('fa-IR') + ' / ' + count.toLocaleString('fa-IR')"></bdi>
+	</div>
+	<button class="home-editorial-button" type="button" @click="step(1)" aria-label="کارت بعدی" aria-controls="home-usecase-deck">بعدی	<svg class="home-editorial-icon" aria-hidden="true" focusable="false"><use href="https://shhb-coder-1999.github.io/Telina-preview/wp-content/themes/telina/assets/icons/home-editorial.svg#arrow-left"></use></svg>
+	</button>
+</div>
 </section>
 <section id="sec-proof" class="home-proof" aria-labelledby="proof-title"
 	x-data="chapterCarousel(4, 4000, true)" data-chapter-carousel
@@ -1215,7 +1295,8 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
 		</div>
 	</div>
 </section>
-	<section id="sec-certifications" class="telina-atmosphere home-certifications" aria-labelledby="certifications-title">
+	<section id="sec-certifications" class="telina-atmosphere home-certifications" aria-labelledby="certifications-title"
+	x-data="chapterCarousel(12, 0, false, '(max-width: 639px)')" :data-mobile-deck="manual">
 	<div class="home-width">
 		<div data-scroll-reveal class="home-heading home-heading-centered">
 			<div class="home-editorial-crest">
@@ -1228,8 +1309,10 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
 		</div>
 			<h2 id="certifications-title">پشتوانه‌ی قانونی و امنیتی <strong>تلینا و نسیم تلکام</strong></h2>
 	<p class="home-heading-description">تمامی خطوط تلفن اینترنتی و سرویس‌های مرکز تلفن ابری تلینا با مجوز مراجع رسمی مخابراتی، امنیتی و استانداردهای بین‌المللی ارائه می‌شوند.</p></div>
-		<div id="home-certification-rail" class="home-certification-wall" data-scroll-reveal="below">
-							<article class="home-certification" x-data>
+		<div id="home-certification-rail" class="home-certification-wall mobile-deck" data-scroll-reveal="below"
+			@touchstart.passive="if (manual) startSwipe($event)" @touchend.passive="if (manual) endSwipe($event)" @touchcancel="cancelSwipe()">
+							<article class="home-certification mobile-deck-card" :data-slot="slot(0)"
+					:inert="manual && active !== 0" x-data>
 					<button class="home-certification-tile" type="button" aria-haspopup="dialog" @click="$refs.certificate.showModal()">
 						<span class="home-certification-tile-art">	<span class="home-certification-emblem" aria-hidden="true">
 			<svg class="home-editorial-icon" aria-hidden="true" focusable="false"><use href="https://shhb-coder-1999.github.io/Telina-preview/wp-content/themes/telina/assets/icons/home-editorial.svg#sparkles"></use></svg>
@@ -1266,7 +1349,8 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
 						</div>
 					</dialog>
 				</article>
-							<article class="home-certification" x-data>
+							<article class="home-certification mobile-deck-card" :data-slot="slot(1)"
+					:inert="manual && active !== 1" x-data>
 					<button class="home-certification-tile" type="button" aria-haspopup="dialog" @click="$refs.certificate.showModal()">
 						<span class="home-certification-tile-art">	<span class="home-certification-emblem is-teal" aria-hidden="true">
 			<svg class="home-editorial-icon" aria-hidden="true" focusable="false"><use href="https://shhb-coder-1999.github.io/Telina-preview/wp-content/themes/telina/assets/icons/home-editorial.svg#shield"></use></svg>
@@ -1303,7 +1387,8 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
 						</div>
 					</dialog>
 				</article>
-							<article class="home-certification" x-data>
+							<article class="home-certification mobile-deck-card" :data-slot="slot(2)"
+					:inert="manual && active !== 2" x-data>
 					<button class="home-certification-tile" type="button" aria-haspopup="dialog" @click="$refs.certificate.showModal()">
 						<span class="home-certification-tile-art">	<img class="home-certification-logo" src="https://shhb-coder-1999.github.io/Telina-preview/wp-content/themes/telina/assets/images/seals/cra.png" width="44" height="44" alt="" loading="lazy" decoding="async">
 </span>
@@ -1336,7 +1421,8 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
 						</div>
 					</dialog>
 				</article>
-							<article class="home-certification" x-data>
+							<article class="home-certification mobile-deck-card" :data-slot="slot(3)"
+					:inert="manual && active !== 3" x-data>
 					<button class="home-certification-tile" type="button" aria-haspopup="dialog" @click="$refs.certificate.showModal()">
 						<span class="home-certification-tile-art">	<img class="home-certification-logo" src="https://shhb-coder-1999.github.io/Telina-preview/wp-content/themes/telina/assets/images/seals/enamad.png" width="44" height="44" alt="" loading="lazy" decoding="async">
 </span>
@@ -1369,7 +1455,8 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
 						</div>
 					</dialog>
 				</article>
-							<article class="home-certification" x-data>
+							<article class="home-certification mobile-deck-card" :data-slot="slot(4)"
+					:inert="manual && active !== 4" x-data>
 					<button class="home-certification-tile" type="button" aria-haspopup="dialog" @click="$refs.certificate.showModal()">
 						<span class="home-certification-tile-art">	<img class="home-certification-logo" src="https://shhb-coder-1999.github.io/Telina-preview/wp-content/themes/telina/assets/images/seals/samandehi.png" width="44" height="44" alt="" loading="lazy" decoding="async">
 </span>
@@ -1402,7 +1489,8 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
 						</div>
 					</dialog>
 				</article>
-							<article class="home-certification" x-data>
+							<article class="home-certification mobile-deck-card" :data-slot="slot(5)"
+					:inert="manual && active !== 5" x-data>
 					<button class="home-certification-tile" type="button" aria-haspopup="dialog" @click="$refs.certificate.showModal()">
 						<span class="home-certification-tile-art">	<img class="home-certification-logo" src="https://shhb-coder-1999.github.io/Telina-preview/wp-content/themes/telina/assets/images/seals/nsr.png" width="44" height="44" alt="" loading="lazy" decoding="async">
 </span>
@@ -1435,7 +1523,8 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
 						</div>
 					</dialog>
 				</article>
-							<article class="home-certification" x-data>
+							<article class="home-certification mobile-deck-card" :data-slot="slot(6)"
+					:inert="manual && active !== 6" x-data>
 					<button class="home-certification-tile" type="button" aria-haspopup="dialog" @click="$refs.certificate.showModal()">
 						<span class="home-certification-tile-art">	<span class="home-certification-emblem home-certification-iso" aria-hidden="true">
 		<span>ISO</span><strong>9001</strong>
@@ -1472,7 +1561,8 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
 						</div>
 					</dialog>
 				</article>
-							<article class="home-certification" x-data>
+							<article class="home-certification mobile-deck-card" :data-slot="slot(7)"
+					:inert="manual && active !== 7" x-data>
 					<button class="home-certification-tile" type="button" aria-haspopup="dialog" @click="$refs.certificate.showModal()">
 						<span class="home-certification-tile-art">	<span class="home-certification-emblem home-certification-iso is-teal" aria-hidden="true">
 		<span>ISO</span><strong>27001</strong>
@@ -1509,7 +1599,8 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
 						</div>
 					</dialog>
 				</article>
-							<article class="home-certification" x-data>
+							<article class="home-certification mobile-deck-card" :data-slot="slot(8)"
+					:inert="manual && active !== 8" x-data>
 					<button class="home-certification-tile" type="button" aria-haspopup="dialog" @click="$refs.certificate.showModal()">
 						<span class="home-certification-tile-art">	<span class="home-certification-emblem" aria-hidden="true">
 			<svg class="home-editorial-icon" aria-hidden="true" focusable="false"><use href="https://shhb-coder-1999.github.io/Telina-preview/wp-content/themes/telina/assets/icons/home-editorial.svg#cpu"></use></svg>
@@ -1546,7 +1637,8 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
 						</div>
 					</dialog>
 				</article>
-							<article class="home-certification" x-data>
+							<article class="home-certification mobile-deck-card" :data-slot="slot(9)"
+					:inert="manual && active !== 9" x-data>
 					<button class="home-certification-tile" type="button" aria-haspopup="dialog" @click="$refs.certificate.showModal()">
 						<span class="home-certification-tile-art">	<span class="home-certification-emblem is-teal" aria-hidden="true">
 			<svg class="home-editorial-icon" aria-hidden="true" focusable="false"><use href="https://shhb-coder-1999.github.io/Telina-preview/wp-content/themes/telina/assets/icons/home-editorial.svg#lock"></use></svg>
@@ -1583,7 +1675,8 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
 						</div>
 					</dialog>
 				</article>
-							<article class="home-certification" x-data>
+							<article class="home-certification mobile-deck-card" :data-slot="slot(10)"
+					:inert="manual && active !== 10" x-data>
 					<button class="home-certification-tile" type="button" aria-haspopup="dialog" @click="$refs.certificate.showModal()">
 						<span class="home-certification-tile-art">	<span class="home-certification-emblem" aria-hidden="true">
 			<svg class="home-editorial-icon" aria-hidden="true" focusable="false"><use href="https://shhb-coder-1999.github.io/Telina-preview/wp-content/themes/telina/assets/icons/home-editorial.svg#factory"></use></svg>
@@ -1620,7 +1713,8 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
 						</div>
 					</dialog>
 				</article>
-							<article class="home-certification" x-data>
+							<article class="home-certification mobile-deck-card" :data-slot="slot(11)"
+					:inert="manual && active !== 11" x-data>
 					<button class="home-certification-tile" type="button" aria-haspopup="dialog" @click="$refs.certificate.showModal()">
 						<span class="home-certification-tile-art">	<span class="home-certification-emblem is-teal" aria-hidden="true">
 			<svg class="home-editorial-icon" aria-hidden="true" focusable="false"><use href="https://shhb-coder-1999.github.io/Telina-preview/wp-content/themes/telina/assets/icons/home-editorial.svg#radio"></use></svg>
@@ -1658,6 +1752,41 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
 					</dialog>
 				</article>
 					</div>
+		<div class="home-deck-controls home-blog-pagination" x-cloak x-show="manual">
+	<button class="home-editorial-button" type="button" @click="step(-1)" aria-label="کارت قبلی" aria-controls="home-certification-rail">	<svg class="home-editorial-icon" aria-hidden="true" focusable="false"><use href="https://shhb-coder-1999.github.io/Telina-preview/wp-content/themes/telina/assets/icons/home-editorial.svg#arrow-right"></use></svg>
+	قبلی</button>
+	<div class="home-blog-position">
+		<div class="home-editorial-dots">
+							<button type="button" aria-label="شرکت دانش‌بنیان" aria-controls="home-certification-rail"
+					:aria-current="active === 0 ? 'step' : null" @click="select(0)"></button>
+							<button type="button" aria-label="گواهی و پروانه افتا" aria-controls="home-certification-rail"
+					:aria-current="active === 1 ? 'step' : null" @click="select(1)"></button>
+							<button type="button" aria-label="تنظیم مقررات (رگولاتوری)" aria-controls="home-certification-rail"
+					:aria-current="active === 2 ? 'step' : null" @click="select(2)"></button>
+							<button type="button" aria-label="نماد اعتماد الکترونیک" aria-controls="home-certification-rail"
+					:aria-current="active === 3 ? 'step' : null" @click="select(3)"></button>
+							<button type="button" aria-label="نشان ملی ثبت (ساماندهی)" aria-controls="home-certification-rail"
+					:aria-current="active === 4 ? 'step' : null" @click="select(4)"></button>
+							<button type="button" aria-label="نظام صنفی رایانه‌ای" aria-controls="home-certification-rail"
+					:aria-current="active === 5 ? 'step' : null" @click="select(5)"></button>
+							<button type="button" aria-label="گواهینامه ISO 9001" aria-controls="home-certification-rail"
+					:aria-current="active === 6 ? 'step' : null" @click="select(6)"></button>
+							<button type="button" aria-label="گواهینامه ISO 27001" aria-controls="home-certification-rail"
+					:aria-current="active === 7 ? 'step' : null" @click="select(7)"></button>
+							<button type="button" aria-label="شورای عالی انفورماتیک" aria-controls="home-certification-rail"
+					:aria-current="active === 8 ? 'step' : null" @click="select(8)"></button>
+							<button type="button" aria-label="امنیت محصول (مساف)" aria-controls="home-certification-rail"
+					:aria-current="active === 9 ? 'step' : null" @click="select(9)"></button>
+							<button type="button" aria-label="پروانه بهره‌برداری صمت" aria-controls="home-certification-rail"
+					:aria-current="active === 10 ? 'step' : null" @click="select(10)"></button>
+							<button type="button" aria-label="اتصال رسمی اپراتورهای FCP" aria-controls="home-certification-rail"
+					:aria-current="active === 11 ? 'step' : null" @click="select(11)"></button>
+					</div>
+		<bdi aria-live="polite" x-text="(active + 1).toLocaleString('fa-IR') + ' / ' + count.toLocaleString('fa-IR')"></bdi>
+	</div>
+	<button class="home-editorial-button" type="button" @click="step(1)" aria-label="کارت بعدی" aria-controls="home-certification-rail">بعدی	<svg class="home-editorial-icon" aria-hidden="true" focusable="false"><use href="https://shhb-coder-1999.github.io/Telina-preview/wp-content/themes/telina/assets/icons/home-editorial.svg#arrow-left"></use></svg>
+	</button>
+</div>
 		<div class="home-certification-verification">
 			<p>	<svg class="home-editorial-icon" aria-hidden="true" focusable="false"><use href="https://shhb-coder-1999.github.io/Telina-preview/wp-content/themes/telina/assets/icons/home-editorial.svg#check"></use></svg>
 	برای مشاهده‌ی جزئیات و استعلام، روی هر مجوز کلیک کنید.</p>
@@ -1692,7 +1821,7 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
 			@touchstart.passive="startX = $event.touches[0].clientX" @touchend.passive="endTouch($event)"
 			@touchcancel="startX = null" @keydown.left.prevent="step(1)" @keydown.right.prevent="step(-1)">
 			<div class="home-blog-track" x-ref="track">
-									<div class="home-blog-slide" :inert="enhanced && (0 < index || 0 >= index + columns)">
+									<div class="home-blog-slide" :data-offset="0 - index" :inert="enhanced && (0 < index || 0 >= index + columns)">
 
 						<article class="product-card home-blog-card" data-article-id="ivr-50-script-samples" data-tone="blue">
 	<div class="home-blog-cover">
@@ -1714,7 +1843,7 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
 	</div>
 </article>
 					</div>
-									<div class="home-blog-slide" :inert="enhanced && (1 < index || 1 >= index + columns)">
+									<div class="home-blog-slide" :data-offset="1 - index" :inert="enhanced && (1 < index || 1 >= index + columns)">
 
 						<article class="product-card home-blog-card" data-article-id="voip-security-guide" data-tone="purple">
 	<div class="home-blog-cover">
@@ -1736,7 +1865,7 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
 	</div>
 </article>
 					</div>
-									<div class="home-blog-slide" :inert="enhanced && (2 < index || 2 >= index + columns)">
+									<div class="home-blog-slide" :data-offset="2 - index" :inert="enhanced && (2 < index || 2 >= index + columns)">
 
 						<article class="product-card home-blog-card" data-article-id="lead-management-complete-guide" data-tone="teal">
 	<div class="home-blog-cover">
@@ -1758,7 +1887,7 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
 	</div>
 </article>
 					</div>
-									<div class="home-blog-slide" :inert="enhanced && (3 < index || 3 >= index + columns)">
+									<div class="home-blog-slide" :data-offset="3 - index" :inert="enhanced && (3 < index || 3 >= index + columns)">
 
 						<article class="product-card home-blog-card" data-article-id="sales-funnel-management-guide" data-tone="teal">
 	<div class="home-blog-cover">
@@ -1780,7 +1909,7 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
 	</div>
 </article>
 					</div>
-									<div class="home-blog-slide" :inert="enhanced && (4 < index || 4 >= index + columns)">
+									<div class="home-blog-slide" :data-offset="4 - index" :inert="enhanced && (4 < index || 4 >= index + columns)">
 
 						<article class="product-card home-blog-card" data-article-id="voip-vs-cloud-pbx" data-tone="blue">
 	<div class="home-blog-cover">
@@ -1802,7 +1931,7 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
 	</div>
 </article>
 					</div>
-									<div class="home-blog-slide" :inert="enhanced && (5 < index || 5 >= index + columns)">
+									<div class="home-blog-slide" :data-offset="5 - index" :inert="enhanced && (5 < index || 5 >= index + columns)">
 
 						<article class="product-card home-blog-card" data-article-id="best-prefix-guide" data-tone="purple">
 	<div class="home-blog-cover">
@@ -2268,7 +2397,7 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
 	</div>
 </section>
 	<section id="sec-form" class="home-width home-contact home-consultation" aria-labelledby="contact-title" data-scroll-reveal-group
-	x-data="contactPage([&quot;\u062e\u0637 \u062a\u0644\u0641\u0646 \u0627\u06cc\u0646\u062a\u0631\u0646\u062a\u06cc&quot;,&quot;\u0645\u0631\u06a9\u0632 \u062a\u0644\u0641\u0646 \u0627\u0628\u0631\u06cc&quot;,&quot;\u0647\u0646\u0648\u0632 \u0645\u0637\u0645\u0626\u0646 \u0646\u06cc\u0633\u062a\u0645&quot;])">
+	x-data="contactPage([&quot;\u062e\u0637 \u062a\u0644\u0641\u0646 \u0627\u06cc\u0646\u062a\u0631\u0646\u062a\u06cc&quot;,&quot;\u0645\u0631\u06a9\u0632 \u062a\u0644\u0641\u0646 \u0627\u0628\u0631\u06cc&quot;,&quot;\u0647\u0646\u0648\u0632 \u0645\u0637\u0645\u0626\u0646 \u0646\u06cc\u0633\u062a\u0645&quot;])" x-init="topic = 0">
 	<div class="home-contact-card">
 		<div class="home-heading">
 			<div class="home-editorial-crest">
@@ -2476,8 +2605,8 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
 <script type="speculationrules">
 {"prefetch":[{"source":"document","where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":["/wp-*.php","/wp-admin/*","/wp-content/uploads/*","/wp-content/*","/wp-content/plugins/*","/wp-content/themes/telina/*","/*\\?(.+)"]}},{"not":{"selector_matches":"a[rel~=\"nofollow\"]"}},{"not":{"selector_matches":".no-prefetch, .no-prefetch a"}}]},"eagerness":"conservative"}]}
 </script>
-<script id="telina-site-js-module" src="https://shhb-coder-1999.github.io/Telina-preview/wp-content/themes/telina/dist/assets/site-Bz8uzxJF.js" type="module"></script>
-<script id="telina-home-js-module" src="https://shhb-coder-1999.github.io/Telina-preview/wp-content/themes/telina/dist/assets/home-JXBoxJjA.js" type="module"></script>
+<script id="telina-site-js-module" src="https://shhb-coder-1999.github.io/Telina-preview/wp-content/themes/telina/dist/assets/site-aYvy9gjB.js" type="module"></script>
+<script id="telina-home-js-module" src="https://shhb-coder-1999.github.io/Telina-preview/wp-content/themes/telina/dist/assets/home-yNKEygY_.js" type="module"></script>
 <script id="wp-emoji-settings" type="application/json">
 {"baseUrl":"https://s.w.org/images/core/emoji/17.0.2/72x72/","ext":".png","svgUrl":"https://s.w.org/images/core/emoji/17.0.2/svg/","svgExt":".svg","source":{"concatemoji":"https://shhb-coder-1999.github.io/Telina-preview/wp-includes/js/wp-emoji-release.min.js?ver=7.2"}}
 </script>

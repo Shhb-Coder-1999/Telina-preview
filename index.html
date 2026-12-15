@@ -60,7 +60,7 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
 </style>
 
 <link rel='stylesheet' id='telina-866c642dcc13b819e82171cf86072eaa-css' href='https://shhb-coder-1999.github.io/Telina-preview/wp-content/themes/telina/dist/assets/site-Cc4dO3ky.css' media='all' />
-<link rel='stylesheet' id='telina-0f2a59c623b366a0470c176c00af0cd6-css' href='https://shhb-coder-1999.github.io/Telina-preview/wp-content/themes/telina/dist/assets/home-CQJW14lD.css' media='all' />
+<link rel='stylesheet' id='telina-77108ecd9d6cfa6e4135753ce6dd1c98-css' href='https://shhb-coder-1999.github.io/Telina-preview/wp-content/themes/telina/dist/assets/home-8m848del.css' media='all' />
 
 <meta name="generator" content="WordPress 7.1.5" />
 <meta name="robots" content="noindex">
@@ -81,6 +81,15 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
 		const parsed = document.readyState === 'loading' ?
 			new Promise(resolve => document.addEventListener('DOMContentLoaded', resolve, { once: true })) :
 			Promise.resolve();
+		const earlyHome = true && matchMedia('(max-width: 639px)').matches;
+		const firstScreen = earlyHome ? new Promise(resolve => {
+			root.dataset.telinaEarlyHome = '';
+			document.addEventListener('telina:home-first-screen', resolve, { once: true });
+			parsed.then(() => {
+				delete root.dataset.telinaEarlyHome;
+				resolve();
+			});
+		}) : parsed;
 		let sequence = 0;
 		let deadline;
 		let exitTimer;
@@ -99,7 +108,14 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
 		}
 
 		async function waitForFirstView() {
-			await parsed;
+			await firstScreen;
+			if (earlyHome) {
+				await Promise.allSettled([
+					document.fonts?.load('900 24px Vazirmatn', 'تماس'),
+					document.fonts?.load('400 14px Vazirmatn', 'تلینا'),
+				]);
+				return;
+			}
 			await document.fonts?.ready;
 			const images = [...document.images].filter((img) => {
 				const bounds = img.getBoundingClientRect();
@@ -107,8 +123,7 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
 					&& bounds.left < innerWidth && bounds.right > 0;
 			});
 			await Promise.allSettled(images.map((img) => {
-				if (img.loading === 'lazy') img.loading = 'eager';
-				return img.decode?.();
+				if (img.loading !== 'lazy') return img.decode?.();
 			}));
 		}
 
@@ -442,7 +457,7 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
 											<li data-flow-node="incoming" class="hero-node hero-node-incoming" style="--node-x:87.878787878788%;--node-y:25.714285714286%;--node-width:11.515151515152%;--node-height:24.761904761905%">
 							<div class="hero-node-card">
 								<div class="hero-node-head"><span class="hero-node-icon" aria-hidden="true">
-																			<img src="https://shhb-coder-1999.github.io/Telina-preview/wp-content/themes/telina/assets/images/why-real/avatar-client.jpg" width="40" height="40" alt="">
+																			<img src="https://shhb-coder-1999.github.io/Telina-preview/wp-content/themes/telina/assets/images/why-real/avatar-client-avatar.webp" width="40" height="40" alt="">
 																	</span>
 								<span class="hero-node-badge">ورودی</span>																																</div>
 								<div class="hero-node-copy"><strong>تماس مشتری</strong><span>شماره ثابت کسب‌وکار</span></div>
@@ -484,7 +499,7 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
 											<li data-flow-node="office" class="hero-node hero-node-office" style="--node-x:16.818181818182%;--node-y:6.6666666666667%;--node-width:12.727272727273%;--node-height:24.761904761905%">
 							<div class="hero-node-card">
 								<div class="hero-node-head"><span class="hero-node-icon" aria-hidden="true">
-																			<img src="https://shhb-coder-1999.github.io/Telina-preview/wp-content/themes/telina/assets/images/why-real/operator-founder.jpg" width="40" height="40" alt="">
+																			<img src="https://shhb-coder-1999.github.io/Telina-preview/wp-content/themes/telina/assets/images/why-real/operator-founder-avatar.webp" width="40" height="40" alt="">
 																	</span>
 																																<span class="hero-node-badge hero-node-check" aria-hidden="true">	<svg class="home-editorial-icon" aria-hidden="true" focusable="false"><use href="https://shhb-coder-1999.github.io/Telina-preview/wp-content/themes/telina/assets/icons/home-editorial.svg#flow-check"></use></svg>
 	</span>								</div>
@@ -516,7 +531,7 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
 											<li data-flow-node="remote" class="hero-node hero-node-remote" style="--node-x:16.818181818182%;--node-y:46.190476190476%;--node-width:12.727272727273%;--node-height:24.761904761905%">
 							<div class="hero-node-card">
 								<div class="hero-node-head"><span class="hero-node-icon" aria-hidden="true">
-																			<img src="https://shhb-coder-1999.github.io/Telina-preview/wp-content/themes/telina/assets/images/why-real/cloud-remote-pillar.jpg" width="40" height="40" alt="">
+																			<img src="https://shhb-coder-1999.github.io/Telina-preview/wp-content/themes/telina/assets/images/why-real/cloud-remote-pillar-avatar.webp" width="40" height="40" alt="">
 																	</span>
 																																<span class="hero-node-badge hero-node-check" aria-hidden="true">	<svg class="home-editorial-icon" aria-hidden="true" focusable="false"><use href="https://shhb-coder-1999.github.io/Telina-preview/wp-content/themes/telina/assets/icons/home-editorial.svg#flow-check"></use></svg>
 	</span>								</div>
@@ -596,6 +611,7 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
 		</section>
 </div>
 </section>
+	<script>document.dispatchEvent(new Event('telina:home-first-screen'));</script>
 	<section id="sec-products" class="home-width home-products" x-data="chapterCarousel(3, 5500, false, '(max-width: 639px)')" data-chapter-carousel :data-enhanced="String(enhanced)" :data-meter-paused="String(paused)" :style="'--chapter-duration:' + duration + 'ms'"
 	@mouseenter="hovered = true" @mouseleave="hovered = false" @focusin="focused = $event.target !== $el" @focusout="if (!$el.contains($event.relatedTarget)) focused = false" @visibilitychange.document="hidden = document.hidden">
 	<div data-section-focus data-aos="telina-fade">
@@ -644,7 +660,9 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
 			</div>
 <div class="chapter-card-stack home-product-deck" @touchstart.passive="startSwipe($event)" @touchend.passive="endSwipe($event)" @touchcancel="cancelSwipe()">
 					<article id="home-product-voip-line" class="home-showcase-card" :data-active="String(active === 0)" :data-slot="slot(0)" :aria-hidden="String(active !== 0)" :inert="active !== 0">
-			<img src="https://shhb-coder-1999.github.io/Telina-preview/wp-content/themes/telina/assets/images/products/line-product.jpg" width="900" height="672" alt="تلفن تحت شبکه با پیش‌شماره ۰۲۱، موبایل و لپ‌تاپ متصل به خط تلفن اینترنتی تلینا" loading="lazy" decoding="async">
+						<img src="https://shhb-coder-1999.github.io/Telina-preview/wp-content/themes/telina/assets/images/products/line-product-900.webp"
+				srcset="https://shhb-coder-1999.github.io/Telina-preview/wp-content/themes/telina/assets/images/products/line-product-480.webp 480w, https://shhb-coder-1999.github.io/Telina-preview/wp-content/themes/telina/assets/images/products/line-product-900.webp 900w"
+				sizes="(max-width: 639px) 85vw, 400px" width="900" height="672" alt="تلفن تحت شبکه با پیش‌شماره ۰۲۱، موبایل و لپ‌تاپ متصل به خط تلفن اینترنتی تلینا" loading="lazy" decoding="async">
 			<div class="home-showcase-copy">
 				<h3>خط تلفن اینترنتی</h3>
 				<p>یک شمارهٔ ثابت شهری بگیرید و تماس‌های همان شماره را روی دستگاه‌های تیم دریافت کنید.</p>
@@ -653,7 +671,9 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
 							</div>
 		</article>
 					<article id="home-product-cloud-pbx" class="home-showcase-card" :data-active="String(active === 1)" :data-slot="slot(1)" :aria-hidden="String(active !== 1)" :inert="active !== 1">
-			<img src="https://shhb-coder-1999.github.io/Telina-preview/wp-content/themes/telina/assets/images/products/cloud-pbx-product.jpg" width="900" height="672" alt="تیم پاسخ‌گویی و هدایت تماس از طریق کلیدهای تلفن گویا در مرکز تلفن ابری تلینا" loading="lazy" decoding="async">
+						<img src="https://shhb-coder-1999.github.io/Telina-preview/wp-content/themes/telina/assets/images/products/cloud-pbx-product-900.webp"
+				srcset="https://shhb-coder-1999.github.io/Telina-preview/wp-content/themes/telina/assets/images/products/cloud-pbx-product-480.webp 480w, https://shhb-coder-1999.github.io/Telina-preview/wp-content/themes/telina/assets/images/products/cloud-pbx-product-900.webp 900w"
+				sizes="(max-width: 639px) 85vw, 400px" width="900" height="672" alt="تیم پاسخ‌گویی و هدایت تماس از طریق کلیدهای تلفن گویا در مرکز تلفن ابری تلینا" loading="lazy" decoding="async">
 			<div class="home-showcase-copy">
 				<h3>مرکز تلفن ابری</h3>
 				<p>تماس با انتخاب کلید تلفن گویا به تیم مربوط می‌رسد، حتی اگر کارشناس دورکار باشد.</p>
@@ -662,7 +682,9 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
 							</div>
 		</article>
 					<article id="home-product-cloud-crm" class="home-showcase-card" :data-active="String(active === 2)" :data-slot="slot(2)" :aria-hidden="String(active !== 2)" :inert="active !== 2">
-			<img src="https://shhb-coder-1999.github.io/Telina-preview/wp-content/themes/telina/assets/images/products/crm-product.jpg" width="900" height="672" alt="نمایش پرونده یکپارچه مشتری روی نمایشگر هم‌زمان با تماس ورودی در CRM ابری تلینا" loading="lazy" decoding="async">
+						<img src="https://shhb-coder-1999.github.io/Telina-preview/wp-content/themes/telina/assets/images/products/crm-product-900.webp"
+				srcset="https://shhb-coder-1999.github.io/Telina-preview/wp-content/themes/telina/assets/images/products/crm-product-480.webp 480w, https://shhb-coder-1999.github.io/Telina-preview/wp-content/themes/telina/assets/images/products/crm-product-900.webp 900w"
+				sizes="(max-width: 639px) 85vw, 400px" width="900" height="672" alt="نمایش پرونده یکپارچه مشتری روی نمایشگر هم‌زمان با تماس ورودی در CRM ابری تلینا" loading="lazy" decoding="async">
 			<div class="home-showcase-copy">
 				<h3>CRM ابری یکپارچه</h3>
 				<p>با تماس مشتری، سوابق خرید و تیکت‌های او همان لحظه در پرونده‌اش در دسترس کارشناس قرار می‌گیرد.</p>
@@ -2619,7 +2641,7 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
 {"prefetch":[{"source":"document","where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":["/wp-*.php","/wp-admin/*","/wp-content/uploads/*","/wp-content/*","/wp-content/plugins/*","/wp-content/themes/telina/*","/*\\?(.+)"]}},{"not":{"selector_matches":"a[rel~=\"nofollow\"]"}},{"not":{"selector_matches":".no-prefetch, .no-prefetch a"}}]},"eagerness":"conservative"}]}
 </script>
 <script id="telina-site-js-module" src="https://shhb-coder-1999.github.io/Telina-preview/wp-content/themes/telina/dist/assets/site-CakDsF9n.js" type="module"></script>
-<script id="telina-home-js-module" src="https://shhb-coder-1999.github.io/Telina-preview/wp-content/themes/telina/dist/assets/home-pHb6XVBY.js" type="module"></script>
+<script id="telina-home-js-module" src="https://shhb-coder-1999.github.io/Telina-preview/wp-content/themes/telina/dist/assets/home-D80UyJkh.js" type="module"></script>
 <script id="wp-emoji-settings" type="application/json">
 {"baseUrl":"https://s.w.org/images/core/emoji/17.0.2/72x72/","ext":".png","svgUrl":"https://s.w.org/images/core/emoji/17.0.2/svg/","svgExt":".svg","source":{"concatemoji":"https://shhb-coder-1999.github.io/Telina-preview/wp-includes/js/wp-emoji-release.min.js?ver=7.1.5"}}
 </script>

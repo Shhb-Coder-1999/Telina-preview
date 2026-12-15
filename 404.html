@@ -75,6 +75,15 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
 		const parsed = document.readyState === 'loading' ?
 			new Promise(resolve => document.addEventListener('DOMContentLoaded', resolve, { once: true })) :
 			Promise.resolve();
+		const earlyHome = false && matchMedia('(max-width: 639px)').matches;
+		const firstScreen = earlyHome ? new Promise(resolve => {
+			root.dataset.telinaEarlyHome = '';
+			document.addEventListener('telina:home-first-screen', resolve, { once: true });
+			parsed.then(() => {
+				delete root.dataset.telinaEarlyHome;
+				resolve();
+			});
+		}) : parsed;
 		let sequence = 0;
 		let deadline;
 		let exitTimer;
@@ -93,7 +102,14 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
 		}
 
 		async function waitForFirstView() {
-			await parsed;
+			await firstScreen;
+			if (earlyHome) {
+				await Promise.allSettled([
+					document.fonts?.load('900 24px Vazirmatn', 'تماس'),
+					document.fonts?.load('400 14px Vazirmatn', 'تلینا'),
+				]);
+				return;
+			}
 			await document.fonts?.ready;
 			const images = [...document.images].filter((img) => {
 				const bounds = img.getBoundingClientRect();
@@ -101,8 +117,7 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
 					&& bounds.left < innerWidth && bounds.right > 0;
 			});
 			await Promise.allSettled(images.map((img) => {
-				if (img.loading === 'lazy') img.loading = 'eager';
-				return img.decode?.();
+				if (img.loading !== 'lazy') return img.decode?.();
 			}));
 		}
 

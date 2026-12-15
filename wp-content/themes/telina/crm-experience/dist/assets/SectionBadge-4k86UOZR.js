@@ -1,0 +1,6 @@
+import{c,j as a,n as i}from"./wordpress-DZwEkjcU.js";/**
+ * @license lucide-react v0.475.0 - ISC
+ *
+ * This source code is licensed under the ISC license.
+ * See the LICENSE file in the root directory of this source tree.
+ */const l=[["path",{d:"M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z",key:"1xq2db"}]],d=c("Zap",l);function x({label:s,align:e="start",tone:n="light",icon:t,className:r}){return a.jsxs("div",{className:i("telina-crest",e==="center"&&"telina-crest--center",n==="dark"&&"telina-crest--dark",r),children:[a.jsxs("span",{"aria-hidden":"true",className:"telina-crest-wing telina-crest-wing--start",children:[a.jsx("span",{className:"telina-crest-rail"}),a.jsx("span",{className:"telina-crest-bracket"})]}),a.jsxs("span",{className:"telina-crest-core",children:[a.jsx("span",{"aria-hidden":"true",className:"telina-crest-radar",children:a.jsx("span",{className:"telina-crest-radar-inner",children:t??a.jsx(d,{className:"h-[11px] w-[11px]",strokeWidth:2.4})})}),a.jsx("span",{className:"telina-crest-label",children:s})]}),a.jsxs("span",{"aria-hidden":"true",className:"telina-crest-wing telina-crest-wing--end",children:[a.jsx("span",{className:"telina-crest-bracket"}),a.jsx("span",{className:"telina-crest-rail"})]})]})}export{x as S,d as Z};

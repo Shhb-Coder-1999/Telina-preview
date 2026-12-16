@@ -1,0 +1,35 @@
+.pricing-hub {
+	padding-block: 4rem;
+}
+
+.pricing-hub-links {
+	display: flex;
+	flex-wrap: wrap;
+	gap: .75rem 1.5rem;
+	list-style: none;
+	padding: 0;
+}
+
+.pricing-hub-grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+	gap: 1rem;
+	margin-block: 1.5rem 2.5rem;
+}
+
+.pricing-hub-card {
+	padding: 1.25rem;
+	border: 1px solid #e8e4ef;
+	border-radius: 1rem;
+	background: #fff;
+}
+
+.pricing-hub [id] {
+	scroll-margin-block-start: 7rem;
+}
+
+.pricing-hub a {
+	color: #55418c;
+	text-decoration: underline;
+	text-underline-offset: .2em;
+}

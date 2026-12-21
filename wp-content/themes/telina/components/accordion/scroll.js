@@ -22,9 +22,20 @@
     let frame;
     faq.setAttribute('data-preserve-question', '');
 
+    const keepQuestionInPlace = () => {
+      const delta = question.getBoundingClientRect().top - top;
+      if (Math.abs(delta) >= 1) window.scrollBy({ top: delta, behavior: 'instant' });
+    };
+
+    // ResizeObserver runs after layout, while the answer is still in the same paint frame.
+    const resize = new ResizeObserver(keepQuestionInPlace);
+    const closingPanel = details ? previous : previous.nextElementSibling;
+    if (closingPanel) resize.observe(closingPanel);
+
     stopPinning = () => {
       cancelAnimationFrame(frame);
       cancellation.abort();
+      resize.disconnect();
       faq.removeAttribute('data-preserve-question');
       stopPinning = undefined;
     };
@@ -39,8 +50,7 @@
         return;
       }
 
-      const delta = question.getBoundingClientRect().top - top;
-      if (Math.abs(delta) >= 1) window.scrollBy({ top: delta, behavior: 'instant' });
+      keepQuestionInPlace();
       if (now < deadline) frame = requestAnimationFrame(pin);
       else stopPinning();
     };

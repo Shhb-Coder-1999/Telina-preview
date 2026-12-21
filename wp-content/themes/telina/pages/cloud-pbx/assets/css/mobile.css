@@ -1,0 +1,165 @@
+.telina-pbx .home-deck-controls { display: none; }
+
+@media (max-width: 639px) {
+  .telina-pbx {
+    --pbx-phone-gutter: clamp(14px, 4.1vw, 23px);
+    --pbx-deck-inset: clamp(17px, 7vw, 36px);
+  }
+  .telina-pbx > :is(.pbx-section, .marketing-section).site-container,
+  .telina-pbx .marketing-playbooks > .site-container {
+    padding-inline: var(--pbx-phone-gutter);
+  }
+  .telina-pbx > :is(.pbx-section, .marketing-section) { padding-block: 36px; }
+  .telina-pbx .home-heading { margin-block-end: 20px; }
+  .telina-pbx :is(.home-heading h2, .marketing-playbooks-heading h2) {
+    font-size: clamp(22px, 6vw, 29px);
+    line-height: 1.45;
+  }
+  .telina-pbx .home-heading-description { margin-block-start: 9px; font-size: 13px; line-height: 1.9; }
+  .telina-pbx .home-editorial-crest-core { white-space: normal; }
+  .telina-pbx .home-editorial-crest-wing { min-inline-size: 10px; }
+  .telina-pbx .pbx-hero { padding-block-end: 42px; }
+  .telina-pbx .pbx-hero-device { margin-block-start: 27px; }
+  .telina-pbx .pbx-voice-preview { margin-block-start: 16px; }
+  .telina-pbx .pbx-voice-play, .telina-pbx .pbx-voice-rate { min-inline-size: 44px; min-block-size: 44px; }
+  .telina-pbx .pbx-voice-wave { gap: 2px; }
+  .telina-pbx .pbx-inline-actions { align-items: stretch; margin-block-start: 20px; }
+  .telina-pbx .pbx-inline-actions .telina-button { flex: 1 1 110px; gap: 6px; min-inline-size: 0; padding-inline: 9px; text-align: center; }
+  .pbx-intro-layout { gap: 20px; }
+  .pbx-intro-layout > img { border-radius: 20px; }
+  .pbx-intro-layout p, .pbx-feature-copy p { font-size: 14px; line-height: 1.95; }
+
+  .telina-pbx [data-mobile-deck='true'] .mobile-deck {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: stretch;
+    gap: 0;
+    isolation: isolate;
+    overflow: clip;
+    margin-block: 10px 0;
+    padding: 8px var(--pbx-deck-inset) 16px;
+    touch-action: pan-y pinch-zoom;
+  }
+  #pbx-pricing[data-mobile-deck='true'] .mobile-deck { grid-template-columns: minmax(0, 1fr); }
+  .telina-pbx [data-mobile-deck='true'] .mobile-deck-card {
+    grid-area: 1 / 1;
+    min-inline-size: 0;
+    border-radius: 20px;
+    opacity: .8;
+    transform: translateX(var(--pbx-deck-offset, 0%)) scale(.86);
+  }
+  .telina-pbx .mobile-deck-card[data-slot='-1'] { --pbx-deck-offset: 76%; }
+  .telina-pbx .mobile-deck-card[data-slot='1'] { --pbx-deck-offset: -76%; }
+  .telina-pbx [data-mobile-deck='true'] .mobile-deck-card[data-slot='2'] { visibility: hidden; }
+  .telina-pbx [data-mobile-deck='true'] .mobile-deck-card[data-slot='0'] {
+    z-index: 1;
+    opacity: 1;
+    transform: none;
+    box-shadow: 0 8px 20px -12px #503c89aa;
+  }
+  .telina-pbx .home-deck-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+  }
+  .telina-pbx .home-deck-controls .home-editorial-button,
+  .telina-pbx .home-deck-controls .home-blog-position {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-block-size: 44px;
+    padding-inline: 10px;
+    border: 1px solid #d9d0e6;
+    border-radius: 12px;
+    background: #fff;
+    color: #55418c;
+    font-size: 13px;
+    font-weight: 800;
+  }
+  .telina-pbx .home-deck-controls .home-blog-position { direction: ltr; }
+  .telina-pbx .home-deck-controls .home-editorial-dots { display: flex; gap: 4px; }
+  .telina-pbx .home-deck-controls .home-editorial-dots button {
+    display: grid;
+    place-items: center;
+    inline-size: 12px;
+    block-size: 32px;
+    border-radius: 5px;
+  }
+  .telina-pbx .home-deck-controls .home-editorial-dots button::after {
+    content: '';
+    inline-size: 6px;
+    block-size: 6px;
+    border-radius: 99px;
+    background: #c9bcdf;
+  }
+  .telina-pbx .home-deck-controls .home-editorial-dots button[aria-current='step']::after { inline-size: 12px; background: #55418c; }
+  .telina-pbx .home-deck-controls button:focus-visible { outline: 2px solid #55418c; outline-offset: 1px; }
+  .pbx-highlight-grid .mobile-deck-card, .pbx-ai-grid .mobile-deck-card {
+    padding: 0 0 16px;
+    overflow: clip;
+    text-align: start;
+  }
+  .pbx-highlight-grid .mobile-deck-card img, .pbx-ai-grid .mobile-deck-card img {
+    aspect-ratio: 3 / 2;
+    border-radius: 0;
+    border-block-end: 1px solid #ede7f3;
+    margin: 0;
+  }
+  .pbx-highlight-grid .mobile-deck-card img { object-fit: contain; }
+  :is(.pbx-highlight-grid, .pbx-ai-grid) .mobile-deck-card :is(h3, p, .pbx-pill) { margin-inline: 13px; }
+  .pbx-ai-grid .mobile-deck-card .pbx-pill { margin-block-start: 11px; }
+  .pbx-feature-tabs { margin-block: 20px 22px; }
+  .pbx-feature-panel { gap: 16px; }
+  .pbx-feature-panel .pbx-software { grid-row: 1; background: #f1ebfa; }
+  .pbx-feature-copy li { padding-block: 8px; }
+  .pbx-feature-copy h3 { margin-block-start: 9px; }
+  .pbx-software .pbx-browser-bar .telina-button { min-block-size: 44px; padding: 4px 8px; }
+  #pbx-pricing .billing-controls { display: grid; gap: 9px; margin-block-end: 8px; }
+  .pbx-billing-basis { display: grid; gap: 5px; }
+  .pbx-billing-basis > div, .pbx-billing-periods { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 4px; }
+  #pbx-pricing .billing-controls button { min-block-size: 44px; padding: 5px; font-size: 12px; text-align: center; }
+  #pbx-pricing .pbx-plan-heading { gap: 3px; }
+  #pbx-pricing .pbx-plan-heading h3 { font-size: 18px; }
+  #pbx-pricing .pbx-plan-heading .pbx-pill { padding-inline: 6px; font-size: 10px; }
+  #pbx-pricing .pbx-plan-price strong { font-size: 24px; }
+  #pbx-pricing .pbx-plan-trial { display: grid; place-items: center; min-block-size: 44px; }
+  #pbx-pricing .pbx-price-actions .telina-button { inline-size: 100%; gap: 6px; text-align: center; }
+  .pbx-comparison-grid dl > div { min-block-size: 0; padding: 8px 12px; }
+  .pbx-comparison-grid article header { min-block-size: 62px; padding: 10px 12px; }
+  #pbx-setup .setup-tour-heading { margin-block-end: 0; }
+  #pbx-setup .setup-tour-step { padding: 9px; gap: 7px; }
+  #pbx-setup .setup-tour-step strong { font-size: 13px; }
+  #pbx-setup .setup-tour-step small { flex: none; }
+  #pbx-setup .setup-screen figcaption { display: grid; justify-items: start; gap: 4px; }
+  #pbx-usecases { padding-block: 39px; }
+  #pbx-usecases .marketing-playbook-tabs { inline-size: 100%; margin-block: 19px 14px; }
+  #pbx-usecases .marketing-playbook-tabs button { flex: 1 1 86px; min-block-size: 44px; padding-inline: 7px; }
+  #pbx-usecases .marketing-playbook-panel { gap: 18px; }
+  #pbx-usecases .marketing-playbook-panel figure { grid-row: 1; }
+  #pbx-usecases .marketing-playbook-points li { display: flex; gap: 8px; }
+  #pbx-usecases .pbx-playbook-point-icon { display: grid; place-items: center; inline-size: 30px; block-size: 30px; flex: none; border-radius: 8px; color: #2dd4bf; background: #ffffff19; }
+  .pbx-ecosystem { gap: 8px; border-radius: 20px; padding: 12px; }
+  .pbx-ecosystem > div:not(.pbx-ecosystem-center) { display: contents; }
+  .pbx-ecosystem-center { grid-column: 1 / -1; inline-size: 115px; margin-block: 8px; padding: 7px; font-size: 12px; }
+  .pbx-ecosystem-center svg { font-size: 23px; }
+  .pbx-ecosystem { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .pbx-ecosystem article { flex-direction: column; text-align: center; gap: 5px; min-inline-size: 0; padding: 9px 5px; }
+  .pbx-ecosystem article h3 { font-size: 12px; line-height: 1.5; }
+  .pbx-ecosystem article p { font-size: 11.5px; }
+  .pbx-demo { border-radius: 23px; }
+  .pbx-demo-copy { padding: 18px; }
+  .pbx-demo-photo { max-inline-size: 250px; }
+  .pbx-faq-question { min-block-size: 54px; }
+  .pbx-faq-answer { padding-inline: 13px; }
+  .telina-pbx .home-consultation .home-contact-call { min-block-size: 44px; }
+  .telina-pbx .home-consultation .home-contact-copy { inline-size: 44px; }
+}
+
+@media (max-width: 639px) and (prefers-reduced-motion: no-preference) {
+  .telina-pbx [data-mobile-deck='true'] .mobile-deck-card {
+    transition: transform 360ms cubic-bezier(.22, 1, .36, 1), opacity 240ms ease;
+  }
+}

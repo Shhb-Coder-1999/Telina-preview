@@ -1,0 +1,13 @@
+html:has([data-preserve-question]) { overflow-anchor: none; }
+.faq-list { display: grid; gap: .65rem; }
+.faq-list summary { cursor: pointer; min-block-size: 44px; align-content: center; }
+@media (prefers-reduced-motion: no-preference) {
+  @supports (interpolate-size: allow-keywords) {
+    details[data-collapse-motion] { interpolate-size: allow-keywords; }
+    details[data-collapse-motion]::details-content {
+      overflow: clip; block-size: 0; opacity: 0;
+      transition: block-size 340ms cubic-bezier(.4, 0, .2, 1), opacity 260ms cubic-bezier(.4, 0, .2, 1), content-visibility 340ms allow-discrete;
+    }
+    details[data-collapse-motion][open]::details-content { block-size: auto; opacity: 1; }
+  }
+}

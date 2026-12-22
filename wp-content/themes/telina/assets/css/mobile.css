@@ -1,0 +1,48 @@
+.telina-drawer-actions { display: none; }
+@media (max-width: 1023px) {
+  .site-nav .site-nav-mega { display: none; }
+
+  .site-nav[data-enhanced="true"][data-open] {
+    inline-size: min(91vw, 25rem);
+    padding: max(1rem, env(safe-area-inset-top)) 1rem max(1rem, env(safe-area-inset-bottom));
+    overscroll-behavior: contain;
+    background: linear-gradient(160deg, #f8f6fc 0, white 14rem);
+  }
+  .telina-drawer-heading { margin-block-end: 1.15rem; }
+  .site-nav[data-open="true"] ul { gap: .35rem; padding-block-end: 0; }
+  .site-nav[data-open="true"] :is(li > a, summary) {
+    inline-size: 100%; min-block-size: 48px; align-content: center; padding: .6rem .8rem;
+    border-radius: .75rem; font-size: .92rem;
+  }
+  .site-nav[data-open="true"] :is(li > a, summary):is(:hover, :focus-visible) { background: #f0ebf9; }
+  .site-nav[data-open="true"] .nav-products { padding: .15rem; border: 1px solid #e6deef; border-radius: .85rem; background: white; }
+  .site-nav[data-open="true"] .nav-products ul { position: static; min-inline-size: 0; padding-inline: .45rem; border: 0; box-shadow: none; }
+  .site-nav[data-open="true"] .nav-products li a { border-inline-start: 2px solid #e9e1f4; font-size: .85rem; }
+  .telina-drawer-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .5rem; border-block-start: 1px solid #e7deef; margin-block-start: 1rem; padding-block-start: 1rem; }
+  .telina-drawer-actions .telina-button { justify-content: center; padding-inline: .35rem; text-align: center; font-size: .75rem; }
+}
+
+@media (max-width: 767px) {
+  html:has(.landing-nav-shell[data-visible="true"]) { scroll-padding-block-start: 7.75rem; }
+  .marketing-hero .marketing-hero-inner { padding-block-start: 1.8rem; }
+  .marketing-hero .marketing-hero-copy { text-align: start; }
+  .marketing-hero .marketing-hero-copy > p:not(.marketing-hero-badge) { margin-inline: 0; }
+  .marketing-hero h1 { font-size: clamp(1.7rem, 5.5vw, 2.2rem); text-wrap: balance; }
+  .marketing-hero .hero-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .55rem; max-inline-size: 30rem; margin-inline: 0; }
+  .marketing-hero .hero-actions .telina-button { justify-content: center; min-block-size: 48px; padding-inline: .5rem; text-align: center; }
+  .marketing-select { font-size: 1rem; }
+  .section-nav .section-nav-inner { gap: .3rem; padding-block: .2rem; scrollbar-width: thin; }
+  .section-nav a { padding-inline: .65rem; border-radius: .55rem; font-size: .82rem; font-weight: 750; }
+  .section-nav a[aria-current="location"] { background: #f0ebf9; }
+  .section-nav .section-nav-indicator { display: none; }
+  .marketing-section .feature-controls .telina-button,
+  .marketing-section .billing-controls .telina-button,
+  .marketing-playbook-tabs button, .setup-tour-step, .faq-list summary { min-block-size: 44px; }
+  .marketing-playbook-tabs { justify-content: start; }
+  .comparison-scroll { scrollbar-width: thin; scrollbar-color: #a398c2 #f3eff8; }
+  .comparison-table th[scope="row"] { min-inline-size: 7rem; max-inline-size: 8rem; }
+}
+
+@media (max-width: 360px) {
+  .marketing-hero .hero-actions { grid-template-columns: 1fr; }
+}

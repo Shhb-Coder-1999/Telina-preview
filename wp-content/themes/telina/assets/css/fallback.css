@@ -4,13 +4,14 @@ body { margin: 0; background: #f8f7fc; color: #29233a; font-family: Vazirmatn, T
 .site-container { box-sizing: border-box; max-inline-size: 1200px; margin-inline: auto; padding-inline: clamp(1rem, 3vw, 2rem); }
 .skip-link { position: absolute; z-index: 20; inset-block-start: 0; inset-inline-start: 1rem; padding: 1rem; background: white; transform: translateY(-110%); }
 .skip-link:focus { transform: none; }
-.site-header { position: sticky; inset-block-start: 0; z-index: 40; background: #fff; border-block-end: 1px solid #eae4f3; }
-.footer-inner { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; min-block-size: 4.5rem; }
-.brand { margin: 0; }
-.brand img { display: block; block-size: 30px; inline-size: auto; }
-.site-nav ul { margin: 0; padding: 0; list-style: none; }
-.site-nav a, .portal-link { display: inline-flex; align-items: center; }
+.site-header { position: sticky; inset-block-start: 0; z-index: 10; background: #fff; border-block-end: 1px solid #eae4f3; }
+.header-inner, .footer-inner { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; min-block-size: 4.5rem; }
+.brand { margin-inline-end: auto; }
+.brand img { display: block; inline-size: 6.75rem; block-size: auto; }
+.site-nav ul { display: flex; flex-wrap: wrap; gap: .75rem 1.5rem; margin: 0; padding: 0; list-style: none; }
+.site-nav a, .portal-link { display: inline-flex; min-block-size: 44px; align-items: center; }
 .portal-link { color: #55418c; font-weight: 700; }
+.nav-toggle { min-inline-size: 44px; min-block-size: 44px; padding-inline: .5rem; }
 .site-footer { margin-block-start: 3rem; background: #f1eef8; }
 .content-view { padding-block: 3rem; }
 .content-view article + article { margin-block-start: 2rem; }
@@ -19,6 +20,13 @@ body { margin: 0; background: #f8f7fc; color: #29233a; font-family: Vazirmatn, T
 .content-view ul { list-style: disc; padding-inline-start: 1.5em; }
 .content-view ol { list-style: decimal; padding-inline-start: 1.5em; }
 .content-view img { max-inline-size: 100%; block-size: auto; }
+@media (max-width: 1023px) {
+  .header-inner { column-gap: .75rem; }
+  .site-nav { flex-basis: 100%; order: 2; }
+  .site-nav[data-enhanced="true"][data-open="false"] { display: none; }
+  .site-nav ul { padding-block-end: .75rem; }
+  .site-nav li { flex-basis: 100%; }
+}
 @media (min-width: 1024px) {
   .nav-toggle { display: none !important; }
 }

@@ -1,0 +1,24 @@
+#telina-startup { display: none; }
+html[data-telina-boot="pending"] #telina-updated-fallback { visibility: hidden; }
+html.telina-has-startup-hero[data-telina-boot="pending"] #telina-updated-fallback { display: none; }
+
+html[data-telina-boot="pending"] #telina-startup {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: grid;
+  place-items: center;
+  background: #f8f7fc;
+}
+
+.telina-has-startup-hero[data-telina-boot="pending"] #telina-startup {
+  align-content: center;
+  padding: 1.5rem;
+  text-align: center;
+}
+
+#telina-startup img { width: 108px; height: auto; }
+#telina-startup .telina-startup-copy { max-width: 46rem; color: #29233a; }
+#telina-startup #telina-startup-title { margin: 0 0 .75rem; font-size: clamp(2rem, 6vw, 3.75rem); font-weight: 800; line-height: 1.35; }
+#telina-startup p { margin: 0; font-size: clamp(.95rem, 2.5vw, 1.1rem); line-height: 1.85; }
+#telina-startup .telina-startup-dashboard { display: block; width: min(100%, 560px); max-height: 40svh; object-fit: contain; margin: 1.5rem auto 0; }

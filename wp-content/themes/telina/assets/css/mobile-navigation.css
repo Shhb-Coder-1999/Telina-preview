@@ -1,0 +1,11 @@
+@media (max-width: 1023px) {
+  body .site-header {
+    position: sticky;
+    inset-block-start: 0;
+  }
+
+  body .site-header,
+  body header[data-telina-primary-header] {
+    background-color: #fff;
+  }
+}

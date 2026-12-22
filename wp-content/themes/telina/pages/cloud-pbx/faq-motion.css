@@ -1,0 +1,25 @@
+.pbx-faq-panel { display: grid; grid-template-rows: 1fr; }
+.pbx-faq-panel-clip { min-block-size: 0; overflow: hidden; }
+.pbx-faq-panel[inert] { grid-template-rows: 0fr; opacity: 0; }
+
+@media (min-width: 1024px) {
+  .pbx-faq-panel {
+    grid-area: 1 / 2 / span var(--pbx-faq-rows);
+  }
+  .pbx-faq-panel-clip { display: grid; }
+  .pbx-faq-panel .pbx-faq-answer { grid-area: auto; }
+  .pbx-faq-panel[inert] { grid-template-rows: 1fr; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  #pbx-faq { --pbx-faq-easing: cubic-bezier(.4, 0, .2, 1); }
+  .pbx-faq-question svg { transition: rotate 320ms var(--pbx-faq-easing); }
+  @media (max-width: 1023px) {
+    .pbx-faq-panel {
+      transition: grid-template-rows 340ms var(--pbx-faq-easing), opacity 260ms var(--pbx-faq-easing);
+    }
+  }
+  @media (min-width: 1024px) {
+    .pbx-faq-panel { transition: opacity 280ms var(--pbx-faq-easing); }
+  }
+}

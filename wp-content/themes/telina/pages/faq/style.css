@@ -1,0 +1,128 @@
+.telina-faq {
+  --faq-accent: var(--color-brand-700, #55418c);
+  --faq-tint: var(--color-brand-100, #f1eef8);
+  --faq-border: #e7e0ef;
+}
+
+.telina-faq [hidden] { display: none !important; }
+.telina-faq svg { inline-size: 1.25rem; block-size: 1.25rem; flex: none; }
+.telina-faq :is(button, input, summary, a):focus-visible {
+  outline: 2px solid var(--faq-accent);
+  outline-offset: 3px;
+}
+
+.telina-faq .contact-intro h1 {
+  font-weight: 900;
+  line-height: 1.3;
+}
+
+.telina-faq-search { max-inline-size: 34rem; margin: 0 auto 1rem; }
+.telina-faq-search label { display: block; font-size: .875rem; font-weight: 700; margin-block-end: .45rem; }
+.telina-faq-search-field { position: relative; }
+.telina-faq-search-field svg {
+  position: absolute;
+  inset-inline-start: .9rem;
+  inset-block-start: .9rem;
+  color: var(--faq-accent);
+  pointer-events: none;
+}
+
+.telina-faq-search input {
+  display: block;
+  inline-size: 100%;
+  min-block-size: 3rem;
+  padding: .65rem 2.75rem .65rem .85rem;
+  border: 1px solid var(--faq-border);
+  border-radius: .85rem;
+  background: white;
+  color: inherit;
+  font: inherit;
+}
+
+.telina-faq .telina-faq-layout {
+  display: grid;
+  padding-block-start: 1.5rem;
+  grid-template-columns: minmax(12rem, 14rem) minmax(0, 1fr);
+  grid-template-areas: 'topics results' 'support results' '. results';
+  align-items: start;
+  gap: 1.15rem clamp(1.15rem, 3vw, 2rem);
+}
+
+@media (min-width: 1024px) {
+  .telina-faq .telina-faq-layout { padding-block-start: 3.5rem; }
+}
+
+.telina-faq :is(.telina-faq-topics, .telina-faq-support, .telina-faq-empty, details) {
+  border: 1px solid var(--faq-border);
+  border-radius: 1.3rem;
+  background: white;
+  padding: clamp(1rem, 3vw, 1.6rem);
+}
+
+.telina-faq-topics { grid-area: topics; }
+.telina-faq-results { grid-area: results; min-inline-size: 0; }
+.telina-faq-support { grid-area: support; text-align: center; }
+.telina-faq-support > svg { color: var(--faq-accent); margin-inline: auto; inline-size: 2rem; block-size: 2rem; }
+.telina-faq-support p { line-height: 1.8; margin-block: .5rem 1rem; }
+.telina-faq-support .telina-button {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 44px;
+  padding: .5rem .85rem;
+  border-radius: .75rem;
+  color: white;
+  background: var(--faq-accent);
+  text-decoration: none;
+}
+
+.telina-faq-support .telina-button:hover { background: var(--color-brand-500, #665cac); }
+.telina-faq-layout h2 { font-size: 1.125rem; font-weight: 800; margin: 0; }
+.telina-faq-topic-list { display: grid; gap: .35rem; margin-block-start: .75rem; }
+.telina-faq-topic-list button {
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+  padding: .5rem .65rem;
+  min-block-size: 44px;
+  border-radius: .65rem;
+  text-align: start;
+  cursor: pointer;
+}
+.telina-faq-topic-list button:hover { background: var(--faq-tint); }
+.telina-faq-topic-list button[aria-pressed="true"] { background: var(--faq-tint); color: var(--faq-accent); font-weight: 800; }
+.telina-faq-count { margin-block: 0 1rem; color: var(--faq-accent); font-size: .9rem; }
+.telina-faq-group + .telina-faq-group { margin-block-start: clamp(1.5rem, 4vw, 3rem); }
+.telina-faq-group h2 { display: flex; align-items: center; gap: .5rem; margin-block-end: .7rem; }
+.telina-faq-group h2 svg { color: var(--faq-accent); }
+.telina-faq details { padding-block: 0; overflow-wrap: anywhere; }
+.telina-faq details[open] { border-color: #cabde2; background: #f7f5fb; }
+.telina-faq summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .75rem;
+  padding-block: .65rem;
+  font-weight: 700;
+  list-style: none;
+}
+.telina-faq summary::-webkit-details-marker { display: none; }
+.telina-faq summary::after {
+  content: '';
+  flex: none;
+  inline-size: .55rem;
+  block-size: .55rem;
+  border: solid var(--faq-accent);
+  border-width: 0 0 2px 2px;
+  transform: rotate(-45deg);
+}
+.telina-faq details[open] summary::after { transform: rotate(135deg); }
+.telina-faq details :is(p, ul) { margin-block: 0 .9rem; line-height: 1.95; }
+.telina-faq details ul { list-style: disc; padding-inline-start: 1.25rem; }
+.telina-faq-empty button { margin-block-start: .5rem; min-block-size: 44px; color: var(--faq-accent); text-decoration: underline; cursor: pointer; }
+
+@media (max-width: 760px) {
+  .telina-faq-layout { grid-template-columns: minmax(0, 1fr); grid-template-areas: 'topics' 'results' 'support'; }
+  .telina-faq-topic-list { display: flex; flex-wrap: wrap; }
+  .telina-faq-topic-list button { border: 1px solid var(--faq-border); }
+}
+

@@ -1,0 +1,49 @@
+.site-splash[hidden] { display: none; }
+.site-splash {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: grid;
+  place-items: center;
+  pointer-events: auto;
+  background: radial-gradient(ellipse at 50% 46%, #fff 16%, #f6f3fb 62%, #ebe8fa);
+  transition: opacity 240ms ease;
+}
+.site-splash[data-exiting] { opacity: 0; pointer-events: none; }
+.site-splash[data-leaving] { pointer-events: none; }
+html[data-telina-phase="loading"] :is(main, .site-header, .site-footer) { opacity: 0; visibility: hidden; }
+html[data-telina-phase="loading"] :is(.hero-enter-title, .hero-enter-copy, .hero-enter-scene, .hero-title-route-text, .hero-title-trace-pulse) {
+  animation-play-state: paused;
+}
+.site-splash-mark {
+  width: 136px;
+  display: grid;
+  justify-items: center;
+  gap: 16px;
+  animation: site-splash-logo 420ms cubic-bezier(.22, 1, .36, 1) both;
+}
+.site-splash-mark span {
+  width: 100%;
+  height: 2px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #6558ae, #54b7af);
+  animation: site-splash-trace 720ms ease-in-out infinite alternate;
+}
+@keyframes site-splash-logo {
+  from { opacity: 0; transform: translateY(8px) scale(.96); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes site-splash-trace {
+  from { transform: scaleX(.24); }
+  to { transform: scaleX(1); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  html[data-telina-phase="ready"] :is(main, .site-header, .site-footer) {
+    animation: telina-page-enter 420ms ease-out;
+  }
+  @keyframes telina-page-enter { from { opacity: 0; } to { opacity: 1; } }
+}
+@media (prefers-reduced-motion: reduce) {
+  .site-splash { transition: none; }
+  .site-splash-mark, .site-splash-mark span { animation: none; }
+}

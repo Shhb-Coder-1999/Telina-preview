@@ -1,0 +1,39 @@
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .home-client-logos li,
+  .home-why-card,
+  .home-blog .product-card,
+  .home-contact-card {
+    transition: translate 260ms cubic-bezier(.22, 1, .36, 1), box-shadow 260ms ease, border-color 260ms ease;
+  }
+
+  .home-client-logos li:hover,
+  .home-why-card:hover,
+  .home-blog .product-card:hover,
+  .home-contact-card:hover {
+    translate: 0 -4px;
+    box-shadow: 0 15px 32px -22px rgb(61 42 100 / 42%);
+    border-color: #c9badd;
+  }
+
+  .telina-button {
+    transition: translate 200ms ease, background-color 200ms ease, color 200ms ease, box-shadow 200ms ease;
+  }
+
+  .telina-button:hover { translate: 0 -2px; }
+  .telina-button:active { translate: 0 0; }
+
+  .home-product-tabs button .home-product-icon {
+    transition: background-color 200ms ease, color 200ms ease, scale 200ms cubic-bezier(.22, 1, .36, 1);
+  }
+
+  .home-product-tabs button:hover .home-product-icon { scale: 1.1; }
+  .home-faq-buttons button { transition: background-color 200ms ease, color 200ms ease; }
+  .home-faq-buttons button:hover { background: #f4effb; color: #55418c; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-product-tabs button, .home-faq-buttons button, .home-contact-card,
+  .home-proof-controls button, .home-chapter, .home-usecase img {
+    transition: none;
+  }
+}

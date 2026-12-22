@@ -1,0 +1,19 @@
+/* Keep the product controls legible on the WordPress page and its first screen. */
+.product-first-screen [class~="text-[#8E869B]"],
+#telina-crm-root [class~="text-[#8E869B]"],
+#telina-crm-root [class~="text-[#A59BB3]"],
+#telina-crm-root [class~="text-[#77717F]"] {
+	color: #665e74;
+}
+
+#telina-crm-root .telina-crest:not(.telina-crest--dark) .telina-crest-label {
+	background: #f8f7fc;
+	border-radius: 2px;
+}
+
+@media (max-width: 767px) {
+	#voip-benefits {
+		content-visibility: auto;
+		contain-intrinsic-block-size: auto 1450px;
+	}
+}

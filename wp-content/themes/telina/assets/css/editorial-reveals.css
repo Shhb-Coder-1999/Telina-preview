@@ -1,0 +1,51 @@
+@media (prefers-reduced-motion: no-preference) {
+  [data-aos^="telina-"].aos-init {
+    --reveal-x: 0px;
+    --reveal-travel: 16px;
+    --reveal-delay: 0ms;
+    --reveal-duration: 460ms;
+    --reveal-easing: cubic-bezier(.22, 1, .36, 1);
+    --reveal-start: .15;
+  }
+
+  [data-aos="telina-fade"].aos-init { --reveal-travel: 0px; }
+  [data-aos="telina-card"].aos-init {
+    --reveal-travel: 20px;
+    --reveal-duration: 700ms;
+    --reveal-easing: cubic-bezier(.25, .6, .35, 1);
+    --reveal-start: 0;
+  }
+  [data-aos^="telina-"].aos-init:not(.aos-animate, [data-aos-focused]) {
+    opacity: var(--reveal-start);
+    translate: var(--reveal-x) var(--reveal-travel);
+  }
+
+  [data-aos^="telina-"].aos-init.aos-animate:not([data-aos-focused]) {
+    animation: telina-section-reveal var(--reveal-duration) var(--reveal-easing) var(--reveal-delay) backwards;
+  }
+  html[data-telina-phase="loading"] [data-aos^="telina-"].aos-animate { animation-play-state: paused; }
+
+  @keyframes telina-section-reveal {
+    from { opacity: var(--reveal-start); translate: var(--reveal-x) var(--reveal-travel); }
+    to { opacity: 1; translate: 0 0; }
+  }
+}
+
+@media (min-width: 768px) and (prefers-reduced-motion: no-preference) {
+  body[data-aos-duration] { overflow-x: clip; }
+
+  [data-aos="telina-card"].aos-init[data-aos-direction="right"] {
+    --reveal-x: 72px;
+    --reveal-travel: 0px;
+  }
+  [data-aos="telina-card"].aos-init[data-aos-direction="left"] {
+    --reveal-x: -72px;
+    --reveal-travel: 0px;
+  }
+  [data-aos="telina-card"].aos-init[data-aos-direction="below"] { --reveal-travel: 48px; }
+  [data-aos^="telina-"].aos-init[data-aos-delay="50"] { --reveal-delay: 50ms; }
+  [data-aos^="telina-"].aos-init[data-aos-delay="100"] { --reveal-delay: 100ms; }
+  [data-aos^="telina-"].aos-init[data-aos-delay="150"] { --reveal-delay: 150ms; }
+  [data-aos^="telina-"].aos-init[data-aos-delay="200"] { --reveal-delay: 200ms; }
+  [data-aos^="telina-"].aos-init[data-aos-delay="300"] { --reveal-delay: 300ms; }
+}

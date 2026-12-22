@@ -1,0 +1,9 @@
+@theme {
+  --color-brand-100: #f1eef8;
+  --color-brand-500: #665cac;
+  --color-brand-700: #55418c;
+  --color-ink: #29233a;
+  --color-surface: #f8f7fc;
+  --font-sans: Vazirmatn, Tahoma, sans-serif;
+  --shadow-telina: 0 12px 24px -4px rgb(209 213 219 / 75%);
+}

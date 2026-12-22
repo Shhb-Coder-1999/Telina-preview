@@ -1,0 +1,82 @@
+.site-nav-mega, .mega-menu { display: none; }
+@media (min-width: 1024px) {
+  .site-header .header-inner { block-size: 71px; }
+  .site-nav { display: flex; align-self: start; justify-content: center; min-inline-size: 0; }
+  .site-nav[data-enhanced="true"] .site-nav-compact { display: none; }
+  .site-nav .site-nav-mega { display: flex; flex-wrap: nowrap; gap: 4px; }
+  .mega-trigger, .site-nav-mega > li > a { position: relative; display: flex; align-items: center; gap: 4px; block-size: 72px; padding-inline: 14px; white-space: nowrap; }
+  .mega-trigger:hover { color: #171326; }
+  .mega-trigger:focus-visible { outline: 2px solid #55418c; outline-offset: -2px; }
+  .mega-trigger .home-editorial-icon { color: #9890a6; font-size: 14px; }
+  .mega-trigger:is([aria-expanded="true"], [aria-current="true"]) { color: #55418c; font-weight: 700; }
+  .mega-trigger:is([aria-expanded="true"], [aria-current="true"])::after { content: ''; position: absolute; inset: auto 12px 0; block-size: 2px; background: #55418c; }
+  .mega-trigger[aria-expanded="true"] .home-editorial-icon { color: #55418c; transform: rotate(180deg); }
+
+  .mega-menu { display: block; position: absolute; inset-inline: 0; inset-block-start: 100%; background: #fff; border-block-end: 1px solid rgb(41 35 58 / .1); box-shadow: 0 28px 56px -34px rgb(41 35 58 / .22); max-block-size: calc(100dvh - 72px); overflow-y: auto; }
+  .mega-menu-inner { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, .95fr); gap: 2rem; max-inline-size: 1200px; margin-inline: auto; padding: 1.75rem 2rem; }
+  .mega-menu-products { grid-template-columns: minmax(0, 1.9fr) minmax(0, .95fr); }
+  .mega-menu-label { padding-inline: .75rem; }
+  .mega-menu-label, .mega-menu-aside > p { color: #77717f; font-size: .75rem; font-weight: 650; }
+  .mega-menu-items { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .625rem; margin-block-start: .75rem; }
+  .mega-menu-products .mega-menu-items { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .mega-menu-products .mega-item { flex-direction: column; border-color: #eee9f2; background: #fff; min-block-size: 8rem; }
+  .mega-item { display: flex; align-items: flex-start; gap: .75rem; padding: .75rem; min-inline-size: 0; border: 1px solid transparent; border-radius: .75rem; }
+  .mega-item:hover { border-color: #eee9f2; background: #faf9fd; }
+  .mega-item strong, .mega-aside-link strong { display: block; color: #171326; font-size: 13.5px; font-weight: 800; }
+  .mega-item small, .mega-aside-link small { display: block; margin-block-start: .25rem; color: #696174; font-size: .75rem; line-height: 1.7; }
+  .mega-icon { display: grid; place-items: center; inline-size: 36px; block-size: 36px; flex: 0 0 36px; border-radius: .75rem; color: #55418c; background: #efebf7; }
+  .mega-icon svg { inline-size: 16px; block-size: 16px; }
+  .mega-icon-medical { color: #087c71; background: #e4f6f2; }
+  .mega-icon-bag { color: #bf520e; background: #fff3e5; }
+  .mega-icon-headphones { color: #245bb2; background: #ebf2ff; }
+  .mega-menu-aside { padding: 1.25rem; border: 1px solid rgb(41 35 58 / .08); border-radius: 1rem; background: #f8f6fb; }
+  .mega-menu-aside > img { inline-size: 100%; max-block-size: 9rem; object-fit: cover; border-radius: .75rem; margin-block-start: .875rem; }
+  .mega-aside-link { display: block; margin-block-start: .625rem; padding: .875rem; border: 1px solid rgb(41 35 58 / .07); border-radius: .75rem; background: #fff; }
+  .mega-aside-link:first-of-type { margin-block-start: .875rem; }
+  .mega-aside-link:hover { border-color: rgb(85 65 140 / .35); }
+  .mega-aside-link strong { display: flex; align-items: center; justify-content: space-between; gap: .75rem; }
+  .mega-aside-link strong span { color: #55418c; }
+  .mega-competitors img { inline-size: 24px; block-size: 24px; }
+  .mega-competitors { display: flex; gap: .35rem; margin-block-start: .65rem; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .site-header { transition: background-color 200ms ease, border-color 200ms ease, box-shadow 200ms ease; }
+  .mega-trigger { transition: color 200ms ease; }
+  .mega-trigger .home-editorial-icon { transition: transform 150ms ease, color 150ms ease; }
+  .mega-enter { transition: opacity 150ms ease, transform 150ms ease; }
+  .mega-start { opacity: 0; transform: translateY(-4px); }
+  .mega-end { opacity: 1; transform: translateY(0); }
+  .mega-item, .mega-aside-link { transition: background-color 150ms ease, border-color 150ms ease; }
+}
+
+.telina-drawer-backdrop, .telina-drawer-heading { display: none; }
+@media (max-width: 1023px) {
+  .site-header { backdrop-filter: none; }
+  .site-nav:not([data-enhanced="true"]) { grid-column: 1 / -1; }
+  .site-nav[data-enhanced="true"][data-open] {
+    display: block;
+    position: fixed;
+    inset: 0 0 0 auto;
+    inline-size: min(88vw, 360px);
+    block-size: 100dvh;
+    z-index: 3;
+    padding: 1.25rem;
+    overflow-y: auto;
+    background: white;
+    box-shadow: -16px 0 40px rgb(23 19 38 / .16);
+    transform: translateX(100%);
+    visibility: hidden;
+    pointer-events: none;
+    transition: transform 220ms cubic-bezier(.22,1,.36,1), visibility 220ms;
+  }
+  .site-nav[data-enhanced="true"][data-open="true"] { transform: none; visibility: visible; pointer-events: auto; }
+  .telina-drawer-backdrop { display: block; position: fixed; inset: 0; z-index: 2; background: rgb(23 19 38 / .38); opacity: 0; visibility: hidden; pointer-events: none; transition: opacity 160ms ease, visibility 160ms; }
+  .telina-drawer-backdrop[data-open="true"] { opacity: 1; visibility: visible; pointer-events: auto; }
+  .telina-drawer-heading { display: flex; padding-block-end: 1rem; margin-block-end: .75rem; align-items: center; justify-content: space-between; border-block-end: 1px solid #ede9f2; }
+  .telina-drawer-heading img { width: 77px; height: auto; }
+  .telina-drawer-close { display: grid; place-items: center; border: 1px solid #e8e4ed; border-radius: .8rem; font-size: 1.3rem; }
+  .telina-drawer-open { overflow: hidden; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .site-nav[data-enhanced="true"][data-open], .telina-drawer-backdrop { transition: none; }
+}

@@ -9,3 +9,17 @@
     background-color: #fff;
   }
 }
+
+.telina-shared-navigation[hidden] {
+  display: none;
+}
+
+.telina-shared-navigation:not([hidden]) {
+  display: block;
+  block-size: 72px;
+  font-family: "Yekan Bakh", Vazirmatn, Tahoma, sans-serif;
+}
+
+.telina-shared-navigation:not([hidden]) + .site-header {
+  display: none;
+}

@@ -1,0 +1,42 @@
+/*
+ * Image loading skeletons.
+ * image-skeleton.js sets data-img-skeleton="loading" on images near the viewport
+ * while their bitmap is still pending, then switches to "loaded" or "error".
+ */
+img[data-img-skeleton="loading"] {
+  background-color: #ece8f5;
+  background-image: linear-gradient(
+    105deg,
+    transparent 32%,
+    rgb(255 255 255 / 72%) 50%,
+    transparent 68%
+  );
+  background-size: 220% 100%;
+  background-position: 100% 0;
+  background-repeat: no-repeat;
+  animation: telina-image-shimmer 1.3s linear infinite;
+}
+
+img[data-img-skeleton="error"] {
+  background-color: #ece8f5;
+  background-image: none;
+  animation: none;
+}
+
+@keyframes telina-image-shimmer {
+  from {
+    background-position: 100% 0;
+  }
+
+  to {
+    background-position: 0 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  img[data-img-skeleton="loading"] {
+    animation: none;
+    background-image: none;
+    background-position: 0 0;
+  }
+}

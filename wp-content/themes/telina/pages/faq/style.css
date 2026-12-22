@@ -121,7 +121,7 @@
 .telina-faq-empty button { margin-block-start: .5rem; min-block-size: 44px; color: var(--faq-accent); text-decoration: underline; cursor: pointer; }
 
 @media (max-width: 760px) {
-  .telina-faq-layout { grid-template-columns: minmax(0, 1fr); grid-template-areas: 'topics' 'results' 'support'; }
+  .telina-faq .telina-faq-layout { grid-template-columns: minmax(0, 1fr); grid-template-areas: 'topics' 'results' 'support'; }
   .telina-faq-topic-list { display: flex; flex-wrap: wrap; }
   .telina-faq-topic-list button { border: 1px solid var(--faq-border); }
 }

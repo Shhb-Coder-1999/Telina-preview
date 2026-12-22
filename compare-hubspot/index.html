@@ -3,37 +3,7 @@
 <head>
 	<meta charset="UTF-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-		<script>
-		(() => {
-			const root = document.documentElement;
-			const desktopOnly = false;
-			if (desktopOnly && !matchMedia('(min-width: 1024px)').matches) return;
-
-			root.dataset.telinaBoot = 'pending';
-			const finish = () => {
-				clearTimeout(timer);
-				delete root.dataset.telinaBoot;
-			};
-			const useFallback = () => {
-				const mount = document.getElementById('telina-updated-root');
-				finish();
-				if (mount && !mount.hidden) return;
-				root.dataset.telinaBoot = 'fallback';
-				for (const link of document.querySelectorAll('link[data-telina-fallback-style]')) {
-					link.media = 'all';
-				}
-				const nativeScript = mount?.dataset.nativeScript;
-				if (nativeScript) import(nativeScript).catch(() => {});
-			};
-			const timer = setTimeout(useFallback, 8000);
-			document.addEventListener('telina:ready', finish, { once: true });
-			window.addEventListener('error', (event) => {
-				if (root.dataset.telinaBoot === 'pending' && event.target?.id === 'telina-updated-js-module') {
-					useFallback();
-				}
-			}, true);
-		})();
-	</script>
+		<script async data-desktop-only="false" src="https://shhb-coder-1999.github.io/Telina-preview/wp-content/themes/telina/assets/js/updated-startup.js"></script>
 	<title>مقایسه CRM ابری تلینا و HubSpot</title>
 
 
@@ -86,7 +56,7 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
 </style>
 
 <link rel='stylesheet' id='telina-mobile-navigation-css' href='https://shhb-coder-1999.github.io/Telina-preview/wp-content/themes/telina/assets/css/mobile-navigation.css?ver=1797925399' media='all' />
-<link rel='stylesheet' id='telina-9236a5d7fc3d48e905a7519c439996ab-css' href='https://shhb-coder-1999.github.io/Telina-preview/wp-content/themes/telina/updated-experience/assets/wordpress-wAic8JX_.css' media='all' />
+<link rel='stylesheet' id='telina-bcfa89e06cc24c7d4010315bfcbd573a-css' href='https://shhb-coder-1999.github.io/Telina-preview/wp-content/themes/telina/updated-experience/assets/wordpress-CtNRfjc-.css' media='all' />
 <link rel='stylesheet' id='telina-updated-startup-css' href='https://shhb-coder-1999.github.io/Telina-preview/wp-content/themes/telina/assets/css/updated-startup.css?ver=1797925495' media='all' />
 <link rel='stylesheet' id='telina-fallback-css' href='https://shhb-coder-1999.github.io/Telina-preview/wp-content/themes/telina/assets/css/fallback.css?ver=0.1.0' media='all' />
 <link data-telina-fallback-style="" rel='stylesheet' id='telina-9014fc15fbc97060625735de1708c6ca-css' href='https://shhb-coder-1999.github.io/Telina-preview/wp-content/themes/telina/dist/assets/site-0F-8IMvm.css' media='not all' />
@@ -99,9 +69,6 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
 <meta name="robots" content="noindex">
 </head>
 <body id="top" class="rtl wp-singular page-template page-template-templates page-template-crm-comparison page-template-templatescrm-comparison-php page page-id-12 wp-embed-responsive wp-theme-telina">
-	<div id="telina-startup" role="status" aria-label="در حال بارگذاری تلینا">
-		<img src="https://shhb-coder-1999.github.io/Telina-preview/wp-content/themes/telina/assets/images/telina-logo.webp" width="108" height="32" alt="">
-	</div>
 <div id="telina-updated-root" hidden
 		data-page="crm-compare"
 	data-editorial="[]"
@@ -575,10 +542,13 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
 </div>
 </footer>
 </div>
+	<div id="telina-startup" role="status" aria-label="در حال بارگذاری تلینا">
+		<img src="https://shhb-coder-1999.github.io/Telina-preview/wp-content/themes/telina/assets/images/telina-logo.webp" width="108" height="32" alt="">
+	</div>
 <script type="speculationrules">
 {"prefetch":[{"source":"document","where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":["/wp-*.php","/wp-admin/*","/wp-content/uploads/*","/wp-content/*","/wp-content/plugins/*","/wp-content/themes/telina/*","/*\\?(.+)"]}},{"not":{"selector_matches":"a[rel~=\"nofollow\"]"}},{"not":{"selector_matches":".no-prefetch, .no-prefetch a"}}]},"eagerness":"conservative"}]}
 </script>
-<script id="telina-updated-js-module" src="https://shhb-coder-1999.github.io/Telina-preview/wp-content/themes/telina/updated-experience/assets/wordpress-CrsNvmZg.js" type="module"></script>
+<script async id="telina-updated-js-module" src="https://shhb-coder-1999.github.io/Telina-preview/wp-content/themes/telina/updated-experience/assets/wordpress-CHU4pCUe.js" type="module"></script>
 <script data-wp-strategy="defer" defer id="telina-accordion-scroll-js" src="https://shhb-coder-1999.github.io/Telina-preview/wp-content/themes/telina/components/accordion/scroll.js?ver=1797848236"></script>
 </body>
 </html>

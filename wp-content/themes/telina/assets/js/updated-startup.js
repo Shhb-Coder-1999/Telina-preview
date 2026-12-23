@@ -1,8 +1,6 @@
 (() => {
 	const root = document.documentElement;
-	const desktopOnly = document.currentScript.dataset.desktopOnly === 'true';
 	if (document.getElementById('telina-updated-root')?.hidden === false) return;
-	if (desktopOnly && !matchMedia('(min-width: 1024px)').matches) return;
 
 	root.dataset.telinaBoot = 'pending';
 	const finish = () => {
